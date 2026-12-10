@@ -15,7 +15,7 @@ local function move_file(new_path)
   vim.cmd("silent update")
 
   local params = {
-    files = { { oldUri = vim.uri_from_fname(old_path), newUri = vim.uri_from_fname(new_path) } },
+    files = { { oldUri = vim.uri.from_fname(old_path), newUri = vim.uri.from_fname(new_path) } },
   }
   local clients = vim.lsp.get_clients({ method = "workspace/willRenameFiles" })
 

@@ -286,17 +286,15 @@ local function cpp_resolve(path)
 end
 
 function M.register(filetype, definition)
-  vim.validate({
-    filetype = { filetype, "string" },
-    definition = { definition, "table" },
-    resolve = { definition.resolve, "function" },
-    contents = { definition.contents, "function", true },
-  })
+  vim.validate("filetype", filetype, "string")
+  vim.validate("definition", definition, "table")
+  vim.validate("resolve", definition.resolve, "function")
+  vim.validate("contents", definition.contents, "function", true)
   languages[filetype] = definition
 end
 
 function M.ignore(filetype)
-  vim.validate({ filetype = { filetype, "string" } })
+  vim.validate("filetype", filetype, "string")
   languages[filetype] = { ignored = true }
 end
 

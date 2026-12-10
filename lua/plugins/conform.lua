@@ -72,7 +72,7 @@ local function organize_imports(bufnr, timings)
       return
     end
 
-    local uri = vim.uri_from_bufnr(bufnr)
+    local uri = vim.uri.from_buf(bufnr)
     measure(timings, "oxlint", function()
       execute_command(bufnr, "oxlint", "oxc.fixAll", { { uri = uri } })
     end)

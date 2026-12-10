@@ -88,7 +88,7 @@ if root_dir then
   })
 
   vim.api.nvim_create_autocmd("BufWritePre", {
-    buffer = vim.api.nvim_get_current_buf(),
+    buf = vim.api.nvim_get_current_buf(),
     callback = function()
       vim.lsp.buf.code_action({
         apply = true,
