@@ -119,10 +119,12 @@ ros install lem-project/lem cxxxr/cl-lsp
 ```
 
 Add `export PATH="$HOME/.roswell/bin:$PATH"` to your shell configuration so
-Neovim can find `cl-lsp`. The first start compiles Lem and takes a few minutes;
-later starts take a few seconds. Updating the Quicklisp dist can install a new
-async-process directory without the library; rebuild it if `cl-lsp` then fails
-to load `libasyncprocess.dylib`.
+Neovim can find `cl-lsp`. During `ros install`, Lem prints "compilation unit
+aborted" for `lem.asd` (line 340); it is harmless, as that system builds the
+Lem app, which CL-LSP does not use. The first start compiles Lem and takes a
+few minutes; later starts take a few seconds. Updating the Quicklisp dist can
+install a new async-process directory without the library; rebuild it if
+`cl-lsp` then fails to load `libasyncprocess.dylib`.
 The macOS and Ubuntu setup scripts do not install Roswell or CL-LSP.
 Restart Neovim and run `:TreeSitterInstallConfigured` to install the parser,
 then open a Common Lisp file. `:checkhealth nvim_config` checks the language
