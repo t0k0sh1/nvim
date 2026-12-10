@@ -82,15 +82,47 @@ project, and JaCoCo configured through a project's Gradle wrapper.
 Common Lisp buffers (`lisp` filetype, including `.lisp`, `.lsp`, `.cl`, and
 `.asd`) use CL-LSP and the `commonlisp` Tree-sitter parser.
 
-Install [Roswell](https://github.com/roswell/roswell/wiki/Installation), then
-follow the [CL-LSP installation instructions](https://github.com/cxxxr/cl-lsp):
+The upstream [CL-LSP instructions](https://github.com/cxxxr/cl-lsp)
+(`ros install lem-project/lem cxxxr/cl-lsp`) do not work on their own on macOS
+(Apple Silicon) with the current Lem. Use these steps instead:
 
 ```sh
-ros install lem-project/lem cxxxr/cl-lsp
+brew install roswell autoconf automake
 export PATH="$HOME/.roswell/bin:$PATH"
+
+# Lem's .asd needs qlot, and its packages need an ASDF newer than the
+# 3.3.1 bundled with SBCL (define-package :local-nicknames).
+ros install asdf
+ros install qlot
+
+# Quicklisp's cl+ssl does not support OpenSSL 4 (Homebrew's `openssl`);
+# upstream does. Lem dependencies that are not in Quicklisp are cloned too.
+mkdir -p ~/.roswell/local-projects/cl-plus-ssl ~/.roswell/local-projects/lem-project
+git clone --depth 1 https://github.com/cl-plus-ssl/cl-plus-ssl.git \
+  ~/.roswell/local-projects/cl-plus-ssl/cl-plus-ssl
+git clone --depth 1 https://github.com/lem-project/micros.git \
+  ~/.roswell/local-projects/lem-project/micros
+git clone --depth 1 https://github.com/lem-project/lem-mailbox.git \
+  ~/.roswell/local-projects/lem-project/lem-mailbox
+ros -e '(ql:register-local-projects)'
+
+# Quicklisp's async-process ships no prebuilt macOS library: build it and
+# put it where async-process looks for it.
+ros -e '(ql-dist:ensure-installed (ql-dist:release "async-process"))'
+src=$(ls -d ~/.roswell/lisp/quicklisp/dists/quicklisp/software/async-process-*)
+build=$(mktemp -d)
+cp -R "$src/" "$build" && make -C "$build"
+mkdir -p "$src/static/$(uname -m)/darwin"
+cp -L "$build/.libs/libasyncprocess.dylib" "$src/static/$(uname -m)/darwin/"
+
+ros install lem-project/lem cxxxr/cl-lsp
 ```
 
-Keep that PATH entry in your shell configuration so Neovim can find `cl-lsp`.
+Add `export PATH="$HOME/.roswell/bin:$PATH"` to your shell configuration so
+Neovim can find `cl-lsp`. The first start compiles Lem and takes a few minutes;
+later starts take a few seconds. Updating the Quicklisp dist can install a new
+async-process directory without the library; rebuild it if `cl-lsp` then fails
+to load `libasyncprocess.dylib`.
 The macOS and Ubuntu setup scripts do not install Roswell or CL-LSP.
 Restart Neovim and run `:TreeSitterInstallConfigured` to install the parser,
 then open a Common Lisp file. `:checkhealth nvim_config` checks the language
