@@ -62,6 +62,17 @@ brew install "${packages[@]}"
 # Skim is vimtex's PDF viewer with SyncTeX support.
 brew install --cask skim
 
+# vimtex compiles with latexmk, which BasicTeX does not include. The TeX
+# distribution itself is left to the user, so skip this when it is missing.
+tlmgr_bin="/Library/TeX/texbin/tlmgr"
+if [[ -x "$tlmgr_bin" ]]; then
+  if [[ ! -x /Library/TeX/texbin/latexmk ]]; then
+    sudo "$tlmgr_bin" install latexmk
+  fi
+else
+  echo "TeX distribution not found; install MacTeX or BasicTeX, then run: sudo tlmgr install latexmk" >&2
+fi
+
 # Rustup supports project-specific toolchains through rust-toolchain.toml.
 if ! command -v rustup >/dev/null 2>&1; then
   curl --proto '=https' --tlsv1.2 --fail --silent --show-error https://sh.rustup.rs \

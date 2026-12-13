@@ -136,7 +136,9 @@ files; `:checkhealth vim.lsp` shows whether it attached.
 LaTeX editing uses vimtex for compiling, viewing and syntax, and `texlab` for
 completion and diagnostics. The setup scripts install `texlab`; install a TeX
 distribution separately, such as MacTeX or BasicTeX on macOS or TeX Live on
-Ubuntu. vimtex compiles with `latexmk`, which BasicTeX does not include:
+Ubuntu. vimtex compiles with `latexmk`, which BasicTeX does not include. The
+macOS setup script installs it with `tlmgr` (using `sudo`) when a TeX
+distribution is present; otherwise install it after the distribution:
 
 ```sh
 sudo tlmgr install latexmk
