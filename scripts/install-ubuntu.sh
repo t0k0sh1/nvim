@@ -61,6 +61,10 @@ sudo apt-get install --yes \
 # recommended PDF viewers (gv, xpdf) so the user can choose one.
 sudo apt-get install --yes --no-install-recommends latexmk
 
+# Zathura is vimtex's PDF viewer on Linux, with SyncTeX support. xdotool lets
+# vimtex reuse the viewer window on X11.
+sudo apt-get install --yes zathura zathura-pdf-poppler xdotool
+
 # LuaCov is not packaged by every supported Ubuntu release.
 luarocks --lua-version 5.4 install --local luacov
 

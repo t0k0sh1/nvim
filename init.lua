@@ -29,6 +29,10 @@ vim.g.mkdp_open_to_the_world = 0
 vim.g.vimtex_mappings_prefix = "<localleader>x"
 if vim.fn.isdirectory("/Applications/Skim.app") == 1 then
   vim.g.vimtex_view_method = "skim"
+elseif vim.fn.executable("zathura") == 1 then
+  -- The main variant finds Zathura's window with xdotool, which needs X11.
+  local use_xdotool = vim.fn.executable("xdotool") == 1 and not vim.env.WAYLAND_DISPLAY
+  vim.g.vimtex_view_method = use_xdotool and "zathura" or "zathura_simple"
 end
 
 -- install and load plugins

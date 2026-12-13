@@ -139,7 +139,9 @@ compiles with `latexmk`.
 
 On Ubuntu, the setup script installs `latexmk` with apt, which also installs
 TeX Live's LaTeX base packages; add more `texlive-*` packages as documents need
-them.
+them. It also installs Zathura, which vimtex uses as the PDF viewer; forward
+and inverse search work without setup. On Wayland, vimtex uses the
+`zathura_simple` variant because `xdotool` only works on X11.
 
 On macOS, install a TeX distribution separately, such as MacTeX or BasicTeX.
 BasicTeX does not include `latexmk`. The macOS setup script installs it with
