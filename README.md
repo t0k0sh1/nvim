@@ -142,9 +142,14 @@ Ubuntu. vimtex compiles with `latexmk`, which BasicTeX does not include:
 sudo tlmgr install latexmk
 ```
 
-vimtex opens PDFs in Skim when `/Applications/Skim.app` exists, so forward and
-inverse search work; otherwise it uses the system's default PDF viewer. Use
-`% !TeX program = lualatex` at the top of a file to choose another engine.
+The macOS setup script installs Skim, and vimtex opens PDFs in it when
+`/Applications/Skim.app` exists; otherwise it uses the system's default PDF
+viewer. Forward search (`<leader>xv`) works without setup. For inverse search
+(Cmd+Shift+click in the PDF), open Skim's Settings → Sync and set Preset to
+`Custom`, Command to `nvim`, and Arguments to
+`--headless -c "VimtexInverseSearch %line '%file'"`.
+
+Use `% !TeX program = lualatex` at the top of a file to choose another engine.
 
 `.tex` buffers use vimtex's syntax highlighting instead of Tree-sitter, because
 vimtex relies on it to detect math and to conceal. The `latex` Tree-sitter

@@ -59,6 +59,9 @@ packages=(
 
 brew install "${packages[@]}"
 
+# Skim is vimtex's PDF viewer with SyncTeX support.
+brew install --cask skim
+
 # Rustup supports project-specific toolchains through rust-toolchain.toml.
 if ! command -v rustup >/dev/null 2>&1; then
   curl --proto '=https' --tlsv1.2 --fail --silent --show-error https://sh.rustup.rs \
