@@ -57,6 +57,10 @@ sudo apt-get install --yes \
   tar \
   unzip
 
+# vimtex compiles with latexmk, which pulls in TeX Live's LaTeX base. Skip its
+# recommended PDF viewers (gv, xpdf) so the user can choose one.
+sudo apt-get install --yes --no-install-recommends latexmk
+
 # LuaCov is not packaged by every supported Ubuntu release.
 luarocks --lua-version 5.4 install --local luacov
 
