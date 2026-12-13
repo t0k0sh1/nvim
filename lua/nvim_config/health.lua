@@ -26,6 +26,7 @@ local groups = {
       { "pyrefly", "Python type checking" },
       { "ruff", "Python linting" },
       { "rust-analyzer", "Rust" },
+      { "texlab", "LaTeX" },
       { "tombi", "TOML" },
       { "typescript-language-server", "JavaScript/TypeScript" },
       { "vscode-css-language-server", "CSS" },
@@ -52,6 +53,7 @@ local groups = {
       { "python3", "Python and JDTLS launchers" },
       { "tsc", "TypeScript compiler" },
       { "uv", "Python projects" },
+      { "latexmk", "LaTeX builds with vimtex (install with tlmgr; see README)", true },
     },
   },
   {

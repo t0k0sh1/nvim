@@ -131,6 +131,25 @@ then open a Common Lisp file. `:checkhealth nvim_config` checks the language
 server executable and parser. CL-LSP is enabled for Git projects and standalone
 files; `:checkhealth vim.lsp` shows whether it attached.
 
+### LaTeX
+
+LaTeX editing uses vimtex for compiling, viewing and syntax, and `texlab` for
+completion and diagnostics. The setup scripts install `texlab`; install a TeX
+distribution separately, such as MacTeX or BasicTeX on macOS or TeX Live on
+Ubuntu. vimtex compiles with `latexmk`, which BasicTeX does not include:
+
+```sh
+sudo tlmgr install latexmk
+```
+
+vimtex opens PDFs in Skim when `/Applications/Skim.app` exists, so forward and
+inverse search work; otherwise it uses the system's default PDF viewer. Use
+`% !TeX program = lualatex` at the top of a file to choose another engine.
+
+`.tex` buffers use vimtex's syntax highlighting instead of Tree-sitter, because
+vimtex relies on it to detect math and to conceal. The `latex` Tree-sitter
+parser is still installed so math in Markdown is highlighted.
+
 ### TypeScript versions
 
 The TypeScript language server is selected from the project's local `tsc`:
@@ -239,6 +258,21 @@ These mappings are available when an LSP server is attached to the buffer.
 | Key | Mode | Action |
 | --- | --- | --- |
 | `<leader>mp` | Normal | Toggle the browser preview for the current Markdown file |
+
+### LaTeX
+
+vimtex's mappings use `<leader>x` instead of `<localleader>l`, which would
+overlap the LSP group. Only the most used ones are listed; see `:help
+vimtex-default-mappings` for the rest.
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<leader>xl` | Normal | Start or stop continuous compilation |
+| `<leader>xv` | Normal | Open the PDF at the cursor position |
+| `<leader>xk` | Normal | Stop compilation |
+| `<leader>xe` | Normal | Show errors and warnings |
+| `<leader>xc` | Normal | Remove auxiliary files |
+| `<leader>xt` | Normal | Open the table of contents |
 
 ### Git hunks
 

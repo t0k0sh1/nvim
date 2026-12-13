@@ -64,6 +64,7 @@ local specs = {
   { src = "https://github.com/iamcco/markdown-preview.nvim", name = "markdown-preview" },
   { src = "https://github.com/Jezda1337/nvim-html-css", name = "html-css" },
   { src = "https://github.com/martindur/zdiff.nvim", name = "zdiff" },
+  { src = "https://github.com/lervag/vimtex", name = "vimtex" },
 }
 
 vim.api.nvim_create_autocmd("PackChanged", {

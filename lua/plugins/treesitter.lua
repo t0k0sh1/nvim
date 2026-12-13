@@ -18,6 +18,9 @@ local parsers = {
   "kotlin",
   "markdown",
   "markdown_inline",
+  -- Used for math injections in Markdown. TeX buffers keep vimtex's syntax,
+  -- which vimtex needs for math-zone detection and concealment.
+  "latex",
 }
 
 vim.api.nvim_create_user_command("TreeSitterInstallConfigured", function()

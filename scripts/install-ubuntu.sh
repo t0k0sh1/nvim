@@ -12,6 +12,7 @@ case "$(uname -m)" in
     nvim_arch="x86_64"
     luals_arch="x64"
     marksman_arch="x64"
+    texlab_arch="x86_64"
     go_arch="amd64"
     rust_target="x86_64-unknown-linux-gnu"
     ;;
@@ -19,6 +20,7 @@ case "$(uname -m)" in
     nvim_arch="arm64"
     luals_arch="arm64"
     marksman_arch="arm64"
+    texlab_arch="aarch64"
     go_arch="arm64"
     rust_target="aarch64-unknown-linux-gnu"
     ;;
@@ -162,6 +164,9 @@ ln -sfn "${local_opt}/lua-language-server/bin/lua-language-server" "${local_bin}
 marksman_url="$(github_asset_url artempyanykh/marksman "marksman-linux-${marksman_arch}$")"
 curl --fail --location --silent --show-error "$marksman_url" --output "${local_bin}/marksman"
 chmod +x "${local_bin}/marksman"
+
+texlab_url="$(github_asset_url latex-lsp/texlab "texlab-${texlab_arch}-linux\\.tar\\.gz$")"
+curl --fail --location --silent --show-error "$texlab_url" | tar -xz -C "$local_bin" texlab
 
 # Eclipse JDT.LS includes its launcher script in the release archive.
 jdtls_archive="${temp_dir}/jdtls.tar.gz"

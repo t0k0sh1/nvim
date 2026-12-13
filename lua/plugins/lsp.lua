@@ -208,6 +208,7 @@ if vim.lsp.config then
     "tombi",
     "bashls",
     "marksman",
+    "texlab",
     "docker_language_server",
     "rust_analyzer",
     "gopls",

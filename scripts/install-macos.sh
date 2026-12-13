@@ -48,6 +48,7 @@ packages=(
   shellcheck
   shfmt
   stylua
+  texlab
   tombi
   tree-sitter
   typescript-language-server

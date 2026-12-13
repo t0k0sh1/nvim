@@ -24,6 +24,13 @@ vim.g.mkdp_auto_start = 0
 vim.g.mkdp_auto_close = 1
 vim.g.mkdp_open_to_the_world = 0
 
+-- vimtex reads these when it loads, so set them before installing plugins.
+-- <leader>l is the LSP group, so move vimtex's mappings to <leader>x.
+vim.g.vimtex_mappings_prefix = "<localleader>x"
+if vim.fn.isdirectory("/Applications/Skim.app") == 1 then
+  vim.g.vimtex_view_method = "skim"
+end
+
 -- install and load plugins
 require("core.packages")
 

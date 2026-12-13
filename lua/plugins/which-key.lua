@@ -13,4 +13,5 @@ which_key.add({
   { "<leader>l", group = "lsp" },
   { "<leader>m", group = "markdown" },
   { "<leader>t", group = "test" },
+  { "<leader>x", group = "latex" },
 })
