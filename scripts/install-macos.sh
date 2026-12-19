@@ -25,6 +25,7 @@ packages=(
   git
   go
   google-java-format
+  googletest
   gopls
   jdtls
   lua

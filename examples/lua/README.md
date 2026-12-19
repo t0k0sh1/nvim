@@ -2,8 +2,11 @@
 
 This project exercises Busted tests and LuaCov line coverage.
 
+Install the tools with `scripts/install-macos.sh`, then let Lua find the
+LuaCov rock installed under `~/.luarocks`:
+
 ```sh
-nix develop
+eval "$(luarocks path)"
 nvim src/greeting.lua
 ```
 

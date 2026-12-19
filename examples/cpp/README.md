@@ -2,8 +2,12 @@
 
 This project exercises GoogleTest through Neotest and LLVM source coverage.
 
+Install the tools with `scripts/install-macos.sh`, then put Homebrew's LLVM on
+`PATH` so that `clang++`, `llvm-profdata`, and `llvm-cov` come from the same
+LLVM release:
+
 ```sh
-nix develop
+export PATH="$(brew --prefix llvm@22)/bin:$PATH"
 nvim src/greeting.cpp
 ```
 
