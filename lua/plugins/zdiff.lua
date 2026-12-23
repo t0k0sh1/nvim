@@ -8,7 +8,7 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = "zdiff",
   callback = function(event)
     local function map(lhs, rhs, desc)
-      vim.keymap.set("n", lhs, rhs, { buffer = event.buf, silent = true, desc = desc })
+      vim.keymap.set("n", lhs, rhs, { buf = event.buf, silent = true, desc = desc })
     end
 
     map("<CR>", "<cmd>ZdiffOpen<cr>", "Open source location")

@@ -157,7 +157,7 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
   callback = function(ev)
-    local opts = { buffer = ev.buf }
+    local opts = { buf = ev.buf }
     local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
 
     if client:supports_method("textDocument/completion") then
@@ -169,7 +169,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local filter = { bufnr = ev.buf }
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
       end, {
-        buffer = ev.buf,
+        buf = ev.buf,
         desc = "Toggle Inlay Hints",
       })
     end
@@ -182,25 +182,25 @@ vim.api.nvim_create_autocmd("LspAttach", {
     vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
     vim.keymap.set("i", "<C-k>", vim.lsp.buf.signature_help, opts)
     vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, {
-      buffer = ev.buf,
+      buf = ev.buf,
       desc = "Rename Symbol",
     })
     vim.keymap.set("n", "<leader>ls", function()
       require("telescope.builtin").lsp_document_symbols()
     end, {
-      buffer = ev.buf,
+      buf = ev.buf,
       desc = "Document Symbols",
     })
     vim.keymap.set("n", "<leader>lS", function()
       require("telescope.builtin").lsp_dynamic_workspace_symbols()
     end, {
-      buffer = ev.buf,
+      buf = ev.buf,
       desc = "Workspace Symbols",
     })
 
     -- Code Actions
     vim.keymap.set({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, {
-      buffer = ev.buf,
+      buf = ev.buf,
       desc = "Code Action",
     })
     vim.keymap.set("n", "<leader>cf", function()
@@ -214,7 +214,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         },
       })
     end, {
-      buffer = ev.buf,
+      buf = ev.buf,
       desc = "Quick Fix",
     })
     vim.keymap.set("n", "<leader>ci", function()
@@ -226,19 +226,24 @@ vim.api.nvim_create_autocmd("LspAttach", {
         },
       })
     end, {
-      buffer = ev.buf,
+      buf = ev.buf,
       desc = "Organize Imports",
     })
 
     -- Diagnostic Navigation
+    local function show_diagnostic(diagnostic, bufnr)
+      if diagnostic then
+        vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+      end
+    end
     vim.keymap.set("n", "[d", function()
-      vim.diagnostic.jump({ count = -1, float = true })
+      vim.diagnostic.jump({ count = -1, on_jump = show_diagnostic })
     end, opts)
     vim.keymap.set("n", "]d", function()
-      vim.diagnostic.jump({ count = 1, float = true })
+      vim.diagnostic.jump({ count = 1, on_jump = show_diagnostic })
     end, opts)
     vim.keymap.set("n", "<leader>ld", vim.diagnostic.open_float, {
-      buffer = ev.buf,
+      buf = ev.buf,
       desc = "Open Diagnostic",
     })
   end,

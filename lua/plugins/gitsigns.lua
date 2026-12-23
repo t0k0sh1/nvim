@@ -4,7 +4,7 @@ require("gitsigns").setup({
     local gitsigns = require("gitsigns")
     local function map(mode, lhs, rhs, desc)
       vim.keymap.set(mode, lhs, rhs, {
-        buffer = bufnr,
+        buf = bufnr,
         desc = desc,
       })
     end
