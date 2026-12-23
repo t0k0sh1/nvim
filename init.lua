@@ -57,6 +57,7 @@ require("plugins.treesitter")
 require("plugins.gitsigns")
 require("plugins.which-key")
 require("plugins.zdiff")
+require("plugins.neogit")
 
 -- load coding plugins
 require("plugins.copilot")

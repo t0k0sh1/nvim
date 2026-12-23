@@ -9,9 +9,11 @@ which_key.add({
   { "<leader>b", group = "buffer" },
   { "<leader>c", group = "code" },
   { "<leader>f", group = "find" },
+  { "<leader>g", group = "git" },
   { "<leader>h", group = "git hunk" },
   { "<leader>l", group = "lsp" },
   { "<leader>m", group = "markdown" },
   { "<leader>t", group = "test" },
   { "<leader>x", group = "latex" },
+  { "<leader>z", group = "zdiff" },
 })

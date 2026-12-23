@@ -40,6 +40,10 @@
       "rev": "a923f5fc5ba36a3b17e289dc35dc17f66d0548ee",
       "src": "https://github.com/iamcco/markdown-preview.nvim"
     },
+    "neogit": {
+      "rev": "c8839987084ddcd971f6bee10aeb6de76888c338",
+      "src": "https://github.com/NeogitOrg/neogit"
+    },
     "neotest": {
       "rev": "27bf921498043f7ecd821d6db68d05de244bbd02",
       "src": "https://github.com/nvim-neotest/neotest"

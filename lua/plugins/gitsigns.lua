@@ -24,11 +24,11 @@ require("gitsigns").setup({
       end
     end, "Previous Git Hunk")
     map("n", "<leader>hp", gitsigns.preview_hunk, "Preview Git Hunk")
-    map("n", "<leader>hs", gitsigns.stage_hunk, "Stage Git Hunk")
+    -- On an already staged hunk, stage_hunk unstages it.
+    map("n", "<leader>hs", gitsigns.stage_hunk, "Stage/Unstage Git Hunk")
     map("x", "<leader>hs", function()
       gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
-    end, "Stage Git Hunk")
-    map("n", "<leader>hu", gitsigns.undo_stage_hunk, "Undo Stage Git Hunk")
+    end, "Stage/Unstage Git Hunk")
     map("n", "<leader>hr", gitsigns.reset_hunk, "Reset Git Hunk")
     map("x", "<leader>hr", function()
       gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })

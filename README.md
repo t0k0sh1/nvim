@@ -289,15 +289,41 @@ vimtex-default-mappings` for the rest.
 | `<leader>xc` | Normal | Remove auxiliary files |
 | `<leader>xt` | Normal | Open the table of contents |
 
-### Git hunks
+### Git
 
 | Key | Mode | Action |
 | --- | --- | --- |
+| `<leader>gg` | Normal | Open the Neogit status view |
 | `<leader>hp` | Normal | Preview the hunk at the cursor |
-| `<leader>hs` | Normal, Visual | Stage the current or selected hunk |
-| `<leader>hu` | Normal | Undo staging the current hunk |
-| `<leader>hr` | Normal, Visual | Reset the current or selected hunk |
+| `<leader>hs` | Normal, Visual | Stage the current hunk or selected lines; unstage if already staged |
+| `<leader>hr` | Normal, Visual | Reset the current hunk or selected lines |
 | `<leader>hb` | Normal | Show blame information for the current line |
+| `<leader>zD` | Normal | Review all changes since the merge base with `main` |
+
+In the Neogit status view (`?` lists every key):
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<Tab>` | Normal | Expand or collapse the section or file |
+| `s` / `u` | Normal, Visual | Stage / unstage the file, hunk, or selected lines |
+| `c` `c` | Normal | Commit the staged changes |
+| `c` `f` | Normal | Create a fixup commit |
+| `r` `i` | Normal | Rebase interactively, starting from the commit at the cursor |
+| `r` `f` | Normal | Autosquash fixup commits |
+
+In the rebase todo list, `p`, `r`, `s`, `f`, and `d` set the action for a
+commit, and `gk` / `gj` move it. In both the todo list and the commit message,
+`<C-c><C-c>` submits and `<C-c><C-k>` aborts.
+
+In the zdiff view:
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<Tab>` | Normal | Expand or collapse the file |
+| `<CR>` | Normal | Open the source location |
+| `m` | Normal | Switch between uncommitted changes and the comparison with `main` |
+| `R` | Normal | Refresh |
+| `q` | Normal | Close |
 
 ### LSP navigation
 
