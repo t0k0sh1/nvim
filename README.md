@@ -203,9 +203,9 @@ unchanged.
 | --- | --- | --- |
 | `<S-h>` | Normal | Go to the previous buffer |
 | `<S-l>` | Normal | Go to the next buffer |
-| `<leader>bc` | Normal | Close the current buffer |
-| `<leader>bo` | Normal | Close all buffers except the current one |
-| `<leader>ba` | Normal | Close all buffers without quitting Neovim |
+| `<leader>bc` | Normal | Close the current buffer and keep its windows open |
+| `<leader>bo` | Normal | Close other buffers except pinned, unsaved, and terminal buffers |
+| `<leader>bP` | Normal | Pin or unpin the current buffer |
 
 ### Terminal
 
@@ -231,11 +231,11 @@ there is no window in that direction. This preserves terminal controls such as
 | Key | Mode | Action |
 | --- | --- | --- |
 | `<leader>ff` | Normal | Find project files |
-| `<leader>fF` | Normal | Find files including hidden and ignored files |
 | `<leader>fg` | Normal | Search text in project files |
-| `<leader>fb` | Normal | Find an open buffer |
+| `<leader>fw` | Normal | Search project files for the word under the cursor |
+| `<leader>fr` | Normal | Resume the last search |
+| `<leader>fb` | Normal | Find an open buffer; pinned buffers are marked |
 | `<leader>fd` | Normal | Show diagnostics in the current buffer |
-| `<leader>fD` | Normal | Show diagnostics in the workspace |
 
 ### LSP and code actions
 

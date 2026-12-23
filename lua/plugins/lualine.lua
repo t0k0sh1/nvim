@@ -20,7 +20,17 @@ require('lualine').setup({
   sections = {
     lualine_a = {'mode'},
     lualine_b = {'branch', 'diff'},
-    lualine_c = {{'filename', path = 1}},
+    lualine_c = {
+      {'filename', path = 1},
+      {
+        function()
+          return require('core.buffers').pin_icon
+        end,
+        cond = function()
+          return require('core.buffers').is_pinned()
+        end,
+      },
+    },
     lualine_x = {
       {
         function()

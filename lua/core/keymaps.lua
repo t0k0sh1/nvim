@@ -71,12 +71,13 @@ keymap.set("n", "<S-h>", ":bprevious<CR>", opts)
 keymap.set("n", "<S-l>", ":bnext<CR>", opts)
 
 -- close buffer(s)
--- close current buffer
-keymap.set("n", "<leader>bc", ":bnext | bdelete #<CR>", opts)
--- close other buffers
-keymap.set("n", "<leader>bo", ":%bd | e# | bd#<CR>", opts)
--- close all buffers without quitting NeoVim
-keymap.set("n", "<leader>ba", ":%bd | enew<CR>", opts)
+local buffers = require("core.buffers")
+-- close current buffer without closing its windows
+keymap.set("n", "<leader>bc", buffers.close, { desc = "Close Buffer" })
+-- close other buffers, keeping pinned ones
+keymap.set("n", "<leader>bo", buffers.close_others, { desc = "Close Other Buffers" })
+-- pin or unpin the current buffer
+keymap.set("n", "<leader>bP", buffers.toggle_pin, { desc = "Toggle Buffer Pin" })
 
 -- center cursor after search
 keymap.set("n", "n", "nzz", opts)
@@ -150,29 +151,17 @@ vim.keymap.set("n", "<leader>ff", function()
     },
   })
 end, { desc = "Find Files" })
--- find hidden and ignored files, while limiting .git to editable hooks
-vim.keymap.set("n", "<leader>fF", function()
-  builtin.find_files({
-    prompt_title = "Find All Files",
-    find_command = {
-      "sh",
-      "-c",
-      "(fd --type f --hidden --no-ignore --color never --exclude .git "
-        .. "--exclude .project --exclude .settings --exclude .gradle "
-        .. "--exclude .factorypath --exclude .classpath; "
-        .. "if [ -d .git/hooks ]; then fd --type f --hidden --no-ignore --color never . .git/hooks; fi) | sort -u",
-    },
-  })
-end, { desc = "Find All Files" })
 -- live grep
 vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Live Grep" })
+-- grep the word under the cursor
+vim.keymap.set("n", "<leader>fw", builtin.grep_string, { desc = "Grep Word Under Cursor" })
+-- reopen the last picker with its query and selection
+vim.keymap.set("n", "<leader>fr", builtin.resume, { desc = "Resume Last Search" })
 -- search buffer
-vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Find Buffers" })
+vim.keymap.set("n", "<leader>fb", buffers.pick, { desc = "Find Buffers" })
 -- diagnostics in the current buffer
 vim.keymap.set("n", "<leader>fd", function()
   builtin.diagnostics({ bufnr = 0 })
 end, { desc = "Buffer Diagnostics" })
--- diagnostics in the workspace
-vim.keymap.set("n", "<leader>fD", builtin.diagnostics, { desc = "Workspace Diagnostics" })
 
 vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], opts)
