@@ -312,10 +312,16 @@ vimtex-default-mappings` for the rest.
 | `<leader>gh` | Normal | Show the history of the current file |
 | `<leader>gq` | Normal | Close the diff view or file history |
 | `<leader>gs` | Normal | List changed files; `u` stages or unstages the selected file, `i` starts filtering |
-| `<leader>hp` | Normal | Preview the hunk at the cursor |
-| `<leader>hs` | Normal, Visual | Stage the current hunk or selected lines; unstage if already staged |
-| `<leader>hr` | Normal, Visual | Reset the current hunk or selected lines |
 | `<leader>hb` | Normal | Show blame information for the current line |
+| `<leader>hB` | Normal | Show or hide blame at the end of the current line |
+| `<leader>hd` | Normal | Compare the current file with the index |
+| `<leader>hD` | Normal | Compare the current file with the latest commit |
+| `<leader>hi` | Normal | Preview the hunk at the cursor inline |
+| `<leader>hp` | Normal | Preview the hunk at the cursor in a popup |
+| `<leader>hr` | Normal, Visual | Reset the current hunk or selected lines |
+| `<leader>hR` | Normal | Reset all unstaged changes in the current file |
+| `<leader>hu` | Normal, Visual | Stage the current hunk or selected lines; unstage if already staged |
+| `<leader>hU` | Normal | Stage the current file; unstage it if nothing is left to stage |
 
 In the Neogit status view (`?` lists every key):
 
