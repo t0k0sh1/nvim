@@ -304,7 +304,13 @@ vimtex-default-mappings` for the rest.
 
 | Key | Mode | Action |
 | --- | --- | --- |
+| `<leader>gb` | Normal | List branches; `<CR>` checks out the selected branch |
+| `<leader>gc` | Normal | List commits; `<CR>` opens the changes of the selected commit in the diff view |
+| `<leader>gd` | Normal | Compare the working tree with the index side by side |
 | `<leader>gg` | Normal | Open the Neogit status view |
+| `<leader>gh` | Normal | Show the history of the current file |
+| `<leader>gq` | Normal | Close the diff view or file history |
+| `<leader>gs` | Normal | List changed files; `u` stages or unstages the selected file, `i` starts filtering |
 | `<leader>hp` | Normal | Preview the hunk at the cursor |
 | `<leader>hs` | Normal, Visual | Stage the current hunk or selected lines; unstage if already staged |
 | `<leader>hr` | Normal, Visual | Reset the current hunk or selected lines |

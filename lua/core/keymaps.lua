@@ -183,5 +183,35 @@ vim.keymap.set("n", "<leader>fb", buffers.pick, { desc = "Find Buffers" })
 vim.keymap.set("n", "<leader>fd", function()
   builtin.diagnostics({ bufnr = 0 })
 end, { desc = "Buffer Diagnostics" })
+-- git pickers
+vim.keymap.set("n", "<leader>gb", builtin.git_branches, { desc = "Git Branches" })
+-- open the selected commit in the diff view instead of checking it out
+vim.keymap.set("n", "<leader>gc", function()
+  builtin.git_commits({
+    attach_mappings = function(prompt_bufnr)
+      local actions = require("telescope.actions")
+      actions.select_default:replace(function()
+        local entry = require("telescope.actions.state").get_selected_entry()
+        actions.close(prompt_bufnr)
+        if entry then
+          vim.cmd.DiffviewOpen(entry.value .. "^!")
+        end
+      end)
+      return true
+    end,
+  })
+end, { desc = "Git Commits" })
+-- start in Normal mode so that u stages or unstages right away, as in tig
+vim.keymap.set("n", "<leader>gs", function()
+  builtin.git_status({
+    initial_mode = "normal",
+    attach_mappings = function(_, map)
+      local actions = require("telescope.actions")
+      map("n", "u", actions.git_staging_toggle)
+      map({ "i", "n" }, "<Tab>", actions.nop)
+      return true
+    end,
+  })
+end, { desc = "Git Status" })
 
 vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], opts)

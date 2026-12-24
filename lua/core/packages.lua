@@ -65,6 +65,7 @@ local specs = {
   { src = "https://github.com/Jezda1337/nvim-html-css", name = "html-css" },
   { src = "https://github.com/martindur/zdiff.nvim", name = "zdiff" },
   { src = "https://github.com/NeogitOrg/neogit", name = "neogit" },
+  { src = "https://github.com/sindrets/diffview.nvim", name = "diffview" },
   { src = "https://github.com/lervag/vimtex", name = "vimtex" },
   { src = "https://github.com/folke/persistence.nvim", name = "persistence" },
 }
