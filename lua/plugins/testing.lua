@@ -172,8 +172,15 @@ go_adapter.results = function(spec, result, tree)
   return go_results(spec, result, tree)
 end
 
+-- neotest-java also claims Kotlin tests and fails to run them.
+local java_adapter = require("neotest-java")({})
+local is_java_test_file = java_adapter.is_test_file
+java_adapter.is_test_file = function(path)
+  return vim.endswith(path, ".java") and is_java_test_file(path)
+end
+
 local adapters = {
-  require("neotest-java")({}),
+  java_adapter,
   require("neotest-python")({
     runner = "pytest",
     python = python_command,
