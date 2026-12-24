@@ -9,12 +9,11 @@ This project exercises the Java development features in this Neovim configuratio
 
 Open `src/main/java/example/Greeting.java`, then use:
 
-- `<leader>tn`: run the nearest test
-- `<leader>tf`: run tests in the current file
-- `<leader>ta`: run all tests
+- `<leader>rt`: run the nearest test
+- `<leader>ra`: run tests in the current file
 - `<leader>tc`: run all tests with coverage and display the result
-- `<leader>tC`: toggle coverage highlighting
-- `<leader>tS`: show the coverage summary
+- `<leader>rc`: toggle coverage highlighting
+- `<leader>rC`: show the coverage summary
 
 The empty-name branch and `farewell` method are intentionally untested so
 covered, uncovered, and partially covered lines are visible.

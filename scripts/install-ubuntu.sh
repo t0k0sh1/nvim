@@ -46,6 +46,7 @@ sudo apt-get install --yes \
   lua-busted \
   lua5.4 \
   liblua5.4-dev \
+  lldb \
   luarocks \
   llvm \
   ninja-build \
@@ -106,6 +107,7 @@ mkdir -p "${local_opt}/go"
 tar -xzf "$go_archive" --strip-components=1 -C "${local_opt}/go"
 export PATH="${local_opt}/go/bin:${local_bin}:${PATH}"
 GOBIN="$local_bin" go install golang.org/x/tools/gopls@latest
+GOBIN="$local_bin" go install github.com/go-delve/delve/cmd/dlv@latest
 GOBIN="$local_bin" go install github.com/docker/docker-language-server/cmd/docker-language-server@latest
 
 # Rust tools, formatters, and coverage runners.
@@ -200,6 +202,9 @@ printf '#!/usr/bin/env bash\nexec java -jar "%s" "$@"\n' \
 printf '#!/usr/bin/env bash\n# %s\nexec java -jar "%s" "$@"\n' \
   "${lombok_dir}/lombok.jar" "${lombok_dir}/lombok.jar" > "${local_bin}/lombok"
 chmod +x "${local_bin}/google-java-format" "${local_bin}/lombok"
+
+# Debug adapters without an apt package.
+"$(dirname "${BASH_SOURCE[0]}")/install-debug-adapters.sh"
 
 echo
 echo "Installation complete. Add ${local_bin} to your shell PATH, restart Neovim,"

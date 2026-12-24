@@ -81,6 +81,8 @@ local groups = {
       { "cargo-llvm-cov", "Rust coverage" },
       { "cargo-nextest", "Rust test runner" },
       { "ctest", "C++ test discovery and execution" },
+      { "debugpy-adapter", "Python debugging" },
+      { "dlv", "Go debugging" },
       { "llvm-cov", "C++ coverage" },
       { "llvm-profdata", "C++ coverage profiles" },
       { "luacov", "Lua coverage" },

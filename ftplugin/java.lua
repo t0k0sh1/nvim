@@ -54,6 +54,9 @@ if root_dir then
     },
   }
 
+  local debug_bundles =
+    vim.fn.glob("~/.local/share/debug-adapters/java-debug/com.microsoft.java.debug.plugin-*.jar", true, true)
+
   local jdtls = require("jdtls")
   jdtls.start_or_attach({
     name = "jdtls",
@@ -62,6 +65,7 @@ if root_dir then
     capabilities = capabilities,
     init_options = {
       extendedClientCapabilities = jdtls.extendedClientCapabilities,
+      bundles = debug_bundles,
     },
     settings = {
       java = {
@@ -86,6 +90,22 @@ if root_dir then
       },
     },
   })
+
+  local dap = require("dap")
+  if not dap.adapters.java then
+    jdtls.setup_dap()
+    local java_adapter = dap.adapters.java
+    dap.adapters.java = function(callback, config)
+      java_adapter(function(adapter)
+        -- Resolving a main class only applies to launching, and never finishes
+        -- for the test runner that neotest-java starts and attaches to.
+        if config.request == "attach" then
+          adapter.enrich_config = nil
+        end
+        callback(adapter)
+      end, config)
+    end
+  end
 
   vim.api.nvim_create_autocmd("BufWritePre", {
     buf = vim.api.nvim_get_current_buf(),

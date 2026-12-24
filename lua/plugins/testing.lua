@@ -51,79 +51,164 @@ if pcall(vim.treesitter.language.inspect, "cpp") then
   gtest_adapter = require("neotest-gtest").setup({
     root = require("neotest.lib").files.match_root_pattern("CMakeLists.txt", "compile_commands.json", ".git"),
     mappings = { configure = "C" },
+    debug_adapter = "lldb",
   })
-  local gtest_discover_positions = gtest_adapter.discover_positions
-  gtest_adapter.discover_positions = function(path)
-    -- Neovim 0.12 returns capture lists from iter_matches even with all=false,
-    -- while neotest-gtest currently expects one node per capture.
-    local query_class = getmetatable(vim.treesitter.query.parse("cpp", "(identifier) @id")).__index
-    local iter_matches = query_class.iter_matches
-    local deprecate = vim.deprecate
-    vim.deprecate = function() end
-    query_class.iter_matches = function(query, ...)
-      local iterator, state, value = iter_matches(query, ...)
-      return function(iter_state, iter_value)
-        local pattern, match, metadata = iterator(iter_state, iter_value)
-        if match then
-          for capture, nodes in pairs(match) do
-            if type(nodes) == "table" then
-              match[capture] = nodes[1]
-            end
-          end
-        end
-        return pattern, match, metadata
-      end,
-        state,
-        value
-    end
-    local ok, result = pcall(gtest_discover_positions, path)
-    query_class.iter_matches = iter_matches
-    vim.deprecate = deprecate
-    if not ok then
-      error(result)
-    end
-    return result
-  end
-
   local gtest_executables = require("neotest-gtest.executables")
   local find_gtest_executables = gtest_executables.find_executables
   gtest_executables.find_executables = function(tree)
     local binary = require("core.gtest").binary_for_tree(tree)
     if binary then
-      return { [binary] = { tree:data().id } }, nil
+      return { [binary] = { tree:data().id } }, {}
     end
     return find_gtest_executables(tree)
   end
+end
 
-  local gtest_build_spec = gtest_adapter.build_spec
-  gtest_adapter.build_spec = function(args)
-    -- neotest-gtest still calls the deprecated vim.tbl_flatten, whose warning
-    -- cannot be emitted from Neotest's fast-event context on Neovim 0.12.
-    local tbl_flatten = vim.tbl_flatten
-    vim.tbl_flatten = function(values)
-      return vim.iter(values):flatten(math.huge):totable()
+-- neotest-rust only recognizes test binaries under target/debug/deps, but newer
+-- Cargo versions place them under target/debug/build.
+require("neotest-rust.dap").get_test_binary = function(root, path)
+  local process = require("neotest.lib").process
+  local _, build = process.run({
+    "cargo",
+    "test",
+    "--manifest-path=" .. vim.fs.joinpath(root, "Cargo.toml"),
+    "--message-format=JSON",
+    "--no-run",
+    "--quiet",
+  }, { stdout = true })
+
+  local candidates = {}
+  for line in vim.gsplit(build.stdout or "", "\n", { trimempty = true }) do
+    local ok, message = pcall(vim.json.decode, line, { luanil = { object = true } })
+    if ok and message.executable and message.target then
+      if message.target.src_path == path then
+        return message.executable
+      end
+      table.insert(candidates, message)
     end
-    local ok, result = pcall(gtest_build_spec, args)
-    vim.tbl_flatten = tbl_flatten
-    if not ok then
-      error(result)
+  end
+
+  -- The path is a module, so find the binary that contains its tests.
+  for _, candidate in ipairs(candidates) do
+    local relative = vim.fs.relpath(vim.fs.dirname(candidate.target.src_path), path)
+    if relative then
+      local module = relative:gsub("%.rs$", ""):gsub("/mod$", ""):gsub("/", "::")
+      local _, tests = process.run({ candidate.executable, "--list", "--format", "terse" }, { stdout = true })
+      if
+        vim.startswith(tests.stdout or "", module .. "::") or (tests.stdout or ""):find("\n" .. module .. "::", 1, true)
+      then
+        return candidate.executable
+      end
     end
-    return result
   end
 end
 
+local go_adapter = require("neotest-go")({
+  args = { "-count=1" },
+  recursive_run = true,
+})
+
+-- neotest-go always runs the whole package, so select the requested test.
+local function go_test_pattern(tree)
+  local position = tree:data()
+  if position.type ~= "test" and position.type ~= "namespace" then
+    return nil
+  end
+  local names = vim.split(position.id:sub(#position.path + 3), "::", { plain = true })
+  return table.concat(
+    vim.tbl_map(function(name)
+      name = name:gsub('^"(.*)"$', "%1"):gsub("%s", "_")
+      return "^" .. name:gsub("[%^%$%(%)%[%]%.%*%+%?%{%}|\\]", "\\%0") .. "$"
+    end, names),
+    "/"
+  )
+end
+
+local go_build_spec = go_adapter.build_spec
+go_adapter.build_spec = function(args)
+  local pattern = go_test_pattern(args.tree)
+  if pattern then
+    args = vim.tbl_extend("force", args, {
+      extra_args = vim.list_extend({ "-run", vim.fn.shellescape(pattern) }, args.extra_args or {}),
+    })
+  end
+
+  local spec = go_build_spec(args)
+  if spec and spec.strategy then
+    local path = args.tree:data().path
+    local directory = vim.fn.isdirectory(path) == 1 and path or vim.fs.dirname(path)
+    spec.strategy.program = directory
+    spec.strategy.cwd = directory
+    -- Without this, Delve prints the test output instead of sending it here.
+    spec.strategy.outputMode = "remote"
+    spec.strategy.args = { "-test.v=test2json" }
+    if pattern then
+      vim.list_extend(spec.strategy.args, { "-test.run", pattern })
+    end
+    spec.context.debug_directory = directory
+  end
+  return spec
+end
+
+local go_results = go_adapter.results
+go_adapter.results = function(spec, result, tree)
+  local directory = spec.context.debug_directory
+  if directory then
+    -- neotest-go reads `go test -json` output, but a debugged binary prints text.
+    local process = require("neotest.lib").process
+    local _, package = process.run({ "go", "list", directory }, { stdout = true })
+    local _, converted = process.run({
+      "sh",
+      "-c",
+      'go tool test2json -p "$1" < "$2"',
+      "sh",
+      vim.trim(package.stdout or ""),
+      result.output,
+    }, { stdout = true })
+    local json_path = require("nio").fn.tempname()
+    require("neotest.lib").files.write(json_path, converted.stdout or "")
+    result = vim.tbl_extend("force", result, { output = json_path })
+  end
+  return go_results(spec, result, tree)
+end
+
+-- neotest-java also claims Kotlin tests, which belong to neotest-kotlin.
+local java_adapter = require("neotest-java")({})
+local is_java_test_file = java_adapter.is_test_file
+java_adapter.is_test_file = function(path)
+  return vim.endswith(path, ".java") and is_java_test_file(path)
+end
+
+-- neotest-kotlin looks up results by qualified class name, but Gradle may print
+-- only the simple name.
+local kotlin_adapter = require("neotest-kotlin")
+local kotlin_results = kotlin_adapter.results
+kotlin_adapter.results = function(spec, result, tree)
+  local context = spec.context
+  if vim.endswith(context.path, ".kt") then
+    local files = require("neotest.lib").files
+    local treesitter = require("neotest-kotlin.treesitter")
+    local output = files.read(context.results_path)
+    -- The class lookup creates a buffer, which is not allowed in a fast event.
+    require("nio").scheduler()
+    local package = treesitter.java_package(context.path)
+    for _, class in ipairs(treesitter.list_all_classes(context.path)) do
+      output = ("\n" .. output):gsub("\n" .. vim.pesc(class) .. " > ", "\n" .. package .. "." .. class .. " > "):sub(2)
+    end
+    files.write(context.results_path, output)
+  end
+  return kotlin_results(spec, result, tree)
+end
+
 local adapters = {
-  require("neotest-java")({}),
-  require("neotest-kotlin"),
+  java_adapter,
+  kotlin_adapter,
   require("neotest-python")({
     runner = "pytest",
     python = python_command,
   }),
-  require("neotest-rust"),
-  require("neotest-go")({
-    args = { "-count=1" },
-    recursive_run = true,
-  }),
+  require("neotest-rust")({ dap_adapter = "lldb" }),
+  go_adapter,
   bun_adapter,
   vitest_adapter,
   require("neotest-busted")({

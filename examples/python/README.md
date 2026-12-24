@@ -42,8 +42,8 @@ devcontainer exec --workspace-folder examples/python uv run ruff check .
 Open `src/greeting.py`, then use these mappings:
 
 - `<leader>tc`: run pytest with coverage and show covered/uncovered lines
-- `<leader>tC`: toggle coverage signs
-- `<leader>tS`: show the coverage summary
+- `<leader>rc`: toggle coverage signs
+- `<leader>rC`: show the coverage summary
 
 The untested empty-name branch in `greet` demonstrates partial coverage, while
 the untested `farewell` function demonstrates uncovered lines. Editing a Python

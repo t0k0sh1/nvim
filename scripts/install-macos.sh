@@ -20,6 +20,7 @@ packages=(
   cargo-llvm-cov
   cargo-nextest
   cmake
+  delve
   docker-language-server
   fd
   git
@@ -99,6 +100,10 @@ curl --fail --location --silent --show-error \
 printf '#!/usr/bin/env bash\n# %s\nexec java -jar "%s" "$@"\n' \
   "${lombok_dir}/lombok.jar" "${lombok_dir}/lombok.jar" > "${local_bin}/lombok"
 chmod +x "${local_bin}/lombok"
+
+# Debug adapters without a Homebrew formula. lldb-dap ships with Xcode and the
+# Command Line Tools.
+"$(dirname "${BASH_SOURCE[0]}")/install-debug-adapters.sh"
 
 echo
 echo "Installation complete. Restart Neovim, then run :checkhealth nvim_config."

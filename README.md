@@ -53,6 +53,20 @@ into `~/.local/share/palantir-java-format/lib` and writes a wrapper to
 - A `NoClassDefFoundError` at startup means a dependency jar is missing from
   `lib`; rerun the script.
 
+### Debug adapters
+
+Both setup scripts also run `scripts/install-debug-adapters.sh`, which installs
+the adapters without a Homebrew formula or apt package into
+`~/.local/share/debug-adapters`, and `debugpy` with uv. Run it on its own to add
+or update them:
+
+```sh
+./scripts/install-debug-adapters.sh
+```
+
+Go uses Delve. C++ and Rust use `lldb-dap`, which comes with Xcode or the
+Command Line Tools on macOS.
+
 ### Verify the environment
 
 Open Neovim in the project you want to inspect and run:
@@ -268,16 +282,23 @@ These mappings are available when an LSP server is attached to the buffer.
 | Key | Mode | Action |
 | --- | --- | --- |
 | `<leader>tp` | Normal | Switch between implementation and test files |
-| `<leader>tn` | Normal | Run the nearest test |
-| `<leader>tf` | Normal | Run tests in the current file |
-| `<leader>ta` | Normal | Run all tests |
-| `<leader>tl` | Normal | Run the previous test again |
-| `<leader>to` | Normal | Show output for the nearest test |
-| `<leader>tO` | Normal | Toggle the test output panel |
-| `<leader>ts` | Normal | Toggle the test summary |
 | `<leader>tc` | Normal | Run tests and load coverage |
-| `<leader>tC` | Normal | Toggle coverage highlighting |
-| `<leader>tS` | Normal | Show the coverage summary |
+| `<leader>ra` | Normal | Run tests in the current file |
+| `<leader>rc` | Normal | Toggle coverage highlighting |
+| `<leader>rC` | Normal | Show the coverage summary |
+| `<leader>rd` | Normal | Run and debug the nearest test |
+| `<leader>rl` | Normal | Run the previous test again |
+| `<leader>ro` | Normal | Show output for the nearest test |
+| `<leader>rs` | Normal | Stop the nearest test run |
+| `<leader>rS` | Normal | Toggle the test summary |
+| `<leader>rt` | Normal | Run the nearest test |
+| `<leader>rw` | Normal | Start or stop watching tests in the current file |
+
+`<leader>rd` runs the nearest test under nvim-dap. Set a breakpoint first with
+`:DapToggleBreakpoint`; once the test stops there, use `:DapStepOver`,
+`:DapStepInto`, `:DapContinue`, and `:DapToggleRepl`. Debugging works for C++,
+Go, Java, Lua, Python, Rust, and Vitest. The Bun and Kotlin test adapters do not
+support it.
 
 ### Markdown
 
