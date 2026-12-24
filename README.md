@@ -307,6 +307,7 @@ vimtex-default-mappings` for the rest.
 | `<leader>gb` | Normal | List branches; `<CR>` checks out the selected branch |
 | `<leader>gc` | Normal | List commits; `<CR>` opens the changes of the selected commit in the diff view |
 | `<leader>gd` | Normal | Compare the working tree with the index side by side |
+| `<leader>gD` | Normal | Review the changes committed since the merge base with `main` |
 | `<leader>gg` | Normal | Open the Neogit status view |
 | `<leader>gh` | Normal | Show the history of the current file |
 | `<leader>gq` | Normal | Close the diff view or file history |
@@ -315,7 +316,6 @@ vimtex-default-mappings` for the rest.
 | `<leader>hs` | Normal, Visual | Stage the current hunk or selected lines; unstage if already staged |
 | `<leader>hr` | Normal, Visual | Reset the current hunk or selected lines |
 | `<leader>hb` | Normal | Show blame information for the current line |
-| `<leader>zD` | Normal | Review all changes since the merge base with `main` |
 
 In the Neogit status view (`?` lists every key):
 
@@ -331,16 +331,6 @@ In the Neogit status view (`?` lists every key):
 In the rebase todo list, `p`, `r`, `s`, `f`, and `d` set the action for a
 commit, and `gk` / `gj` move it. In both the todo list and the commit message,
 `<C-c><C-c>` submits and `<C-c><C-k>` aborts.
-
-In the zdiff view:
-
-| Key | Mode | Action |
-| --- | --- | --- |
-| `<Tab>` | Normal | Expand or collapse the file |
-| `<CR>` | Normal | Open the source location |
-| `m` | Normal | Switch between uncommitted changes and the comparison with `main` |
-| `R` | Normal | Refresh |
-| `q` | Normal | Close |
 
 ### LSP navigation
 
