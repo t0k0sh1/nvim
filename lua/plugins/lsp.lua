@@ -158,12 +158,6 @@ if vim.lsp.config then
     root_markers = { ".git" },
   })
 
-  -- Kotlin
-  -- Official JetBrains server; the Homebrew cask installs it as `kotlin-lsp`.
-  vim.lsp.config("kotlin_lsp", {
-    cmd = { "kotlin-lsp", "--stdio" },
-  })
-
   -- Prefer Biome over ESLint when the project has a Biome configuration.
   vim.lsp.config("biome", {})
 
@@ -214,7 +208,6 @@ if vim.lsp.config then
     "gopls",
     "clangd",
     "cl_lsp",
-    "kotlin_lsp",
     "biome",
     "oxlint",
     "eslint",

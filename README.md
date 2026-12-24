@@ -297,7 +297,7 @@ These mappings are available when an LSP server is attached to the buffer.
 `<leader>rd` runs the nearest test under nvim-dap. Set a breakpoint first with
 `:DapToggleBreakpoint`; once the test stops there, use `:DapStepOver`,
 `:DapStepInto`, `:DapContinue`, and `:DapToggleRepl`. Debugging works for C++,
-Go, Java, Lua, Python, Rust, and Vitest. The Bun and Kotlin test adapters do not
+Go, Java, Lua, Python, Rust, and Vitest. The Bun test adapter does not
 support it.
 
 ### Markdown

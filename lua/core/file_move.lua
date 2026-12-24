@@ -1,5 +1,5 @@
 -- :MoveFile <path> moves the current file through LSP workspace/willRenameFiles,
--- so servers such as kotlin-lsp can update `package` declarations and imports.
+-- so servers can update `package` declarations and imports.
 local function move_file(new_path)
   local old_path = vim.fs.normalize(vim.api.nvim_buf_get_name(0))
   new_path = vim.fs.normalize(vim.fn.fnamemodify(new_path, ":p"))
@@ -19,7 +19,7 @@ local function move_file(new_path)
   }
   local clients = vim.lsp.get_clients({ method = "workspace/willRenameFiles" })
 
-  -- kotlin-lsp resolves the target package from the directory, so it must exist first.
+  -- A server may resolve the target package from the directory, so it must exist first.
   local new_dir = vim.fs.dirname(new_path)
   if vim.fn.isdirectory(new_dir) == 0 then
     vim.fn.mkdir(new_dir, "p")

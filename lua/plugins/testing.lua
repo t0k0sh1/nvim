@@ -172,37 +172,8 @@ go_adapter.results = function(spec, result, tree)
   return go_results(spec, result, tree)
 end
 
--- neotest-java also claims Kotlin tests, which belong to neotest-kotlin.
-local java_adapter = require("neotest-java")({})
-local is_java_test_file = java_adapter.is_test_file
-java_adapter.is_test_file = function(path)
-  return vim.endswith(path, ".java") and is_java_test_file(path)
-end
-
--- neotest-kotlin looks up results by qualified class name, but Gradle may print
--- only the simple name.
-local kotlin_adapter = require("neotest-kotlin")
-local kotlin_results = kotlin_adapter.results
-kotlin_adapter.results = function(spec, result, tree)
-  local context = spec.context
-  if vim.endswith(context.path, ".kt") then
-    local files = require("neotest.lib").files
-    local treesitter = require("neotest-kotlin.treesitter")
-    local output = files.read(context.results_path)
-    -- The class lookup creates a buffer, which is not allowed in a fast event.
-    require("nio").scheduler()
-    local package = treesitter.java_package(context.path)
-    for _, class in ipairs(treesitter.list_all_classes(context.path)) do
-      output = ("\n" .. output):gsub("\n" .. vim.pesc(class) .. " > ", "\n" .. package .. "." .. class .. " > "):sub(2)
-    end
-    files.write(context.results_path, output)
-  end
-  return kotlin_results(spec, result, tree)
-end
-
 local adapters = {
-  java_adapter,
-  kotlin_adapter,
+  require("neotest-java")({}),
   require("neotest-python")({
     runner = "pytest",
     python = python_command,

@@ -72,10 +72,6 @@
       "rev": "681523ebe875c7e3cc4826b719fb933ccf0a735d",
       "src": "https://github.com/rcasia/neotest-java"
     },
-    "neotest-kotlin": {
-      "rev": "01808ea8ec7cf40952d57faceca00a154d5053a7",
-      "src": "https://github.com/codymikol/neotest-kotlin"
-    },
     "neotest-python": {
       "rev": "1b56ca4ba51c6014f986d6548ee629bdc95589d1",
       "src": "https://github.com/nvim-neotest/neotest-python"

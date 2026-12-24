@@ -15,7 +15,6 @@ local parsers = {
   "toml",
   "lua",
   "java",
-  "kotlin",
   "markdown",
   "markdown_inline",
   -- Used for math injections in Markdown. TeX buffers keep vimtex's syntax,
@@ -50,7 +49,6 @@ vim.api.nvim_create_autocmd("FileType", {
     "toml",
     "lua",
     "java",
-    "kotlin",
     "markdown",
   },
   callback = function(args)

@@ -19,11 +19,11 @@ function M.run(target)
 end
 
 function M.debug()
-  -- neotest-kotlin and neotest-bun have no debug support.
+  -- neotest-bun has no debug support.
   local filetype = vim.bo.filetype
   local is_javascript = filetype:match("^javascript") or filetype:match("^typescript")
   local path = vim.api.nvim_buf_get_name(0)
-  if filetype == "kotlin" or (is_javascript and require("core.javascript_test_runner").detect(path) == "bun") then
+  if is_javascript and require("core.javascript_test_runner").detect(path) == "bun" then
     vim.notify("Debugging is not supported by this test runner", vim.log.levels.WARN)
     return
   end
