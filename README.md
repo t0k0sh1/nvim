@@ -188,7 +188,7 @@ which-key by pressing Space and waiting for the menu.
 | Key | Mode | Action |
 | --- | --- | --- |
 | `<leader>w` | Normal | Save the current file if it has changed |
-| `<leader>q` | Normal | Quit the current window |
+| `<leader>qq` | Normal | Quit the current window |
 | `<leader>Q` | Normal | Quit Neovim without saving |
 | `<leader><leader>` | Normal | Jump to a visible word |
 | `<F12>` | Normal, Insert | Enable or disable Copilot suggestions |
@@ -196,6 +196,17 @@ which-key by pressing Space and waiting for the menu.
 The statusline shows ` COPILOT` while Copilot is enabled and hides it while
 suggestions are disabled. LSP features and the rest of the editor remain
 unchanged.
+
+### Sessions
+
+Open files and window layouts are saved per directory and Git branch when Neovim
+exits. Sessions are restored only on request, and the terminal is not included.
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<leader>qs` | Normal | Restore the session for the current directory |
+| `<leader>ql` | Normal | Restore the last saved session |
+| `<leader>qd` | Normal | Do not save the current session on exit |
 
 ### Buffers
 

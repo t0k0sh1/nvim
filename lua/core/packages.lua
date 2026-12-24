@@ -66,6 +66,7 @@ local specs = {
   { src = "https://github.com/martindur/zdiff.nvim", name = "zdiff" },
   { src = "https://github.com/NeogitOrg/neogit", name = "neogit" },
   { src = "https://github.com/lervag/vimtex", name = "vimtex" },
+  { src = "https://github.com/folke/persistence.nvim", name = "persistence" },
 }
 
 vim.api.nvim_create_autocmd("PackChanged", {

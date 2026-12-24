@@ -17,8 +17,28 @@ keymap.set("v", ">", ">gv", opts)
 
 -- save file and quit
 keymap.set("n", "<Leader>w", ":update<Return>", opts)
-keymap.set("n", "<Leader>q", ":quit<Return>", opts)
-keymap.set("n", "<Leader>Q", ":qa!<Return>", opts)
+keymap.set("n", "<Leader>qq", ":quit<Return>", {
+  noremap = true,
+  silent = true,
+  desc = "Quit Window",
+})
+keymap.set("n", "<Leader>Q", ":qa!<Return>", {
+  noremap = true,
+  silent = true,
+  desc = "Quit Without Saving",
+})
+
+-- restore sessions, which are saved per directory and Git branch on exit
+keymap.set("n", "<leader>qs", function()
+  require("persistence").load()
+end, { desc = "Restore Session" })
+keymap.set("n", "<leader>ql", function()
+  require("persistence").load({ last = true })
+end, { desc = "Restore Last Session" })
+keymap.set("n", "<leader>qd", function()
+  require("persistence").stop()
+  vim.notify("This session will not be saved")
+end, { desc = "Don't Save This Session" })
 
 -- show or hide a persistent terminal without listing it as an editing buffer
 local terminal = require("core.terminal")

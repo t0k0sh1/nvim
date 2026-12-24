@@ -13,6 +13,7 @@ which_key.add({
   { "<leader>h", group = "git hunk" },
   { "<leader>l", group = "lsp" },
   { "<leader>m", group = "markdown" },
+  { "<leader>q", group = "quit/session" },
   { "<leader>t", group = "test" },
   { "<leader>x", group = "latex" },
   { "<leader>z", group = "zdiff" },
