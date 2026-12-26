@@ -8,6 +8,7 @@ which_key.setup({
 which_key.add({
   { "<leader>b", group = "buffer" },
   { "<leader>c", group = "code" },
+  { "<leader>d", group = "diagnostics" },
   { "<leader>f", group = "find" },
   { "<leader>g", group = "git" },
   { "<leader>h", group = "git hunk" },

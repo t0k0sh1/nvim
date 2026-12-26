@@ -156,6 +156,19 @@ conform.setup({
   },
 })
 
+local function format(bufnr)
+  conform.format({
+    bufnr = bufnr,
+    timeout_ms = 1000,
+    lsp_format = vim.bo[bufnr].filetype == "java" and "never" or "fallback",
+  })
+end
+
+-- in Visual mode, conform formats only the selection
+vim.keymap.set({ "n", "x" }, "<leader>cf", function()
+  format(vim.api.nvim_get_current_buf())
+end, { desc = "Format Code" })
+
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("OrganizeImportsAndFormat", { clear = true }),
   callback = function(args)
@@ -164,11 +177,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
     organize_imports(args.buf, timings)
     measure(timings, "format", function()
-      conform.format({
-        bufnr = args.buf,
-        timeout_ms = 1000,
-        lsp_format = vim.bo[args.buf].filetype == "java" and "never" or "fallback",
-      })
+      format(args.buf)
     end)
     record_save_profile(args.buf, started, timings)
   end,

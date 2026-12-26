@@ -271,12 +271,32 @@ These mappings are available when an LSP server is attached to the buffer.
 | --- | --- | --- |
 | `<leader>ls` | Normal | Find symbols in the current file |
 | `<leader>lS` | Normal | Find symbols in the workspace |
-| `<leader>ld` | Normal | Show the diagnostic at the cursor |
 | `<leader>lh` | Normal | Toggle inlay hints when supported by the LSP server |
 | `<leader>ca` | Normal, Visual | Show available code actions |
-| `<leader>cf` | Normal | Apply a Quick Fix |
 | `<leader>ci` | Normal | Organize imports |
+| `<leader>cl` | Normal | Show or hide definitions, references, and other LSP locations for the symbol under the cursor |
+| `<leader>cq` | Normal | Apply a Quick Fix |
 | `<leader>cr` | Normal | Rename the symbol under the cursor |
+| `<leader>cs` | Normal | Show or hide the symbol outline of the current file |
+
+### Formatting
+
+Files are also formatted on save.
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<leader>cf` | Normal, Visual | Format the current file or the selection |
+
+### Diagnostics
+
+The `<leader>d` lists stay open while you fix the reported problems. They contain only files
+that an LSP server or linter has already checked.
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<leader>cd` | Normal | Show the diagnostics on the current line |
+| `<leader>dd` | Normal | Show or hide diagnostics for all checked files |
+| `<leader>db` | Normal | Show or hide diagnostics for the current buffer |
 
 ### Tests and coverage
 

@@ -60,6 +60,7 @@ require("plugins.which-key")
 require("plugins.diffview")
 require("plugins.neogit")
 require("plugins.persistence")
+require("plugins.trouble")
 
 -- load coding plugins
 require("plugins.copilot")

@@ -186,6 +186,8 @@ vim.keymap.set("n", "<leader>fd", function()
 end, { desc = "Buffer Diagnostics" })
 -- search keymaps by key or description
 vim.keymap.set("n", "<leader>fk", builtin.keymaps, { desc = "Find Keymaps" })
+-- diagnostics on the current line; linters report them without an LSP server too
+vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 -- git pickers
 vim.keymap.set("n", "<leader>gb", builtin.git_branches, { desc = "Git Branches" })
 -- open the selected commit in the diff view instead of checking it out

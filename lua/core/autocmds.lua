@@ -203,7 +203,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       buf = ev.buf,
       desc = "Code Action",
     })
-    vim.keymap.set("n", "<leader>cf", function()
+    vim.keymap.set("n", "<leader>cq", function()
       vim.lsp.buf.code_action({
         apply = true,
         context = {
@@ -242,10 +242,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     vim.keymap.set("n", "]d", function()
       vim.diagnostic.jump({ count = 1, on_jump = show_diagnostic })
     end, opts)
-    vim.keymap.set("n", "<leader>ld", vim.diagnostic.open_float, {
-      buf = ev.buf,
-      desc = "Open Diagnostic",
-    })
   end,
 })
 
