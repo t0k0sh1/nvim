@@ -184,6 +184,8 @@ vim.keymap.set("n", "<leader>fb", buffers.pick, { desc = "Find Buffers" })
 vim.keymap.set("n", "<leader>fd", function()
   builtin.diagnostics({ bufnr = 0 })
 end, { desc = "Buffer Diagnostics" })
+-- search keymaps by key or description
+vim.keymap.set("n", "<leader>fk", builtin.keymaps, { desc = "Find Keymaps" })
 -- git pickers
 vim.keymap.set("n", "<leader>gb", builtin.git_branches, { desc = "Git Branches" })
 -- open the selected commit in the diff view instead of checking it out

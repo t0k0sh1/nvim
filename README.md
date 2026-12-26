@@ -261,6 +261,7 @@ there is no window in that direction. This preserves terminal controls such as
 | `<leader>fr` | Normal | Resume the last search |
 | `<leader>fb` | Normal | Find an open buffer; pinned buffers are marked |
 | `<leader>fd` | Normal | Show diagnostics in the current buffer |
+| `<leader>fk` | Normal | Find a keymap by key or description; `<CR>` runs it |
 
 ### LSP and code actions
 
