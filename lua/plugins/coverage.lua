@@ -32,15 +32,29 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 })
 
 local M = {}
+local enabled = false
 local running = false
 local current = false
-local visible = false
 local current_report
 local current_filetypes
 local current_loader
 
 local function notify(message, level)
   vim.notify(message, level or vim.log.levels.INFO, { title = "Coverage" })
+end
+
+local function refresh_statusline()
+  require("lualine").refresh()
+end
+
+local function disable()
+  enabled = false
+  coverage.clear()
+  current = false
+  current_report = nil
+  current_filetypes = nil
+  current_loader = nil
+  refresh_statusline()
 end
 
 local function project_root(markers)
@@ -591,16 +605,12 @@ local function runner_for(filetype, cache_dir)
   return nil, "Coverage is not configured for " .. filetype
 end
 
-function M.run()
-  if running then
-    notify("Coverage is already running")
-    return
-  end
-
+local function run()
   local cache_dir = vim.fs.joinpath(vim.fn.stdpath("cache"), "coverage")
   vim.fn.mkdir(cache_dir, "p")
   local runner, error_message = runner_for(vim.bo.filetype, cache_dir)
   if not runner then
+    disable()
     notify(error_message, vim.log.levels.ERROR)
     return
   end
@@ -617,24 +627,29 @@ function M.run()
   local function finish(result)
     vim.schedule(function()
       running = false
+      if not enabled then
+        return
+      end
       if result.code ~= 0 then
         local output = result.stderr ~= "" and result.stderr or result.stdout
         output = vim.trim(output or "")
+        disable()
         notify("Coverage run failed:\n" .. output:sub(-4000), vim.log.levels.ERROR)
         return
       end
 
       local prepared, prepare_error = pcall(runner.prepare, runner.report, runner.root)
       if not prepared then
+        disable()
         notify("Could not prepare coverage report:\n" .. tostring(prepare_error), vim.log.levels.ERROR)
         return
       end
       runner.load(true)
       current = true
-      visible = true
       current_report = runner.report
       current_filetypes = runner.filetypes
       current_loader = runner.load
+      refresh_statusline()
       vim.cmd.redraw()
       notify("Coverage results displayed")
     end)
@@ -667,17 +682,33 @@ function M.run()
 end
 
 function M.toggle()
-  if not current then
-    notify("Run coverage with <leader>tc first")
+  if not enabled then
+    enabled = true
+    -- a run that was turned off midway is still going, so wait for its result
+    if not running then
+      run()
+    end
+    refresh_statusline()
     return
   end
-  coverage.toggle()
-  visible = not visible
+
+  disable()
+  if running then
+    notify("Coverage results will be discarded")
+  end
+end
+
+-- text for the statusline; empty while coverage mode is off
+function M.status()
+  if not enabled then
+    return ""
+  end
+  return running and "\u{f132} COVERAGE (running)" or "\u{f132} COVERAGE"
 end
 
 function M.summary()
   if not current then
-    notify("Run coverage with <leader>tc first")
+    notify("Turn on coverage with <leader>rc first")
     return
   end
   coverage.summary()
@@ -709,13 +740,8 @@ vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI" }, {
       return
     end
 
-    coverage.clear()
-    current = false
-    visible = false
-    current_report = nil
-    current_filetypes = nil
-    current_loader = nil
-    notify("Cleared stale coverage after code changes")
+    disable()
+    notify("Turned off coverage because the code changed")
   end,
 })
 
@@ -723,7 +749,7 @@ vim.api.nvim_create_autocmd("BufEnter", {
   group = vim.api.nvim_create_augroup("reload_coverage_for_opened_buffers", { clear = true }),
   callback = function()
     if current and current_report and current_loader and vim.tbl_contains(current_filetypes or {}, vim.bo.filetype) then
-      current_loader(visible)
+      current_loader(true)
     end
   end,
 })

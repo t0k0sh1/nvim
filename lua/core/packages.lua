@@ -52,6 +52,7 @@ local specs = {
   { src = "https://github.com/alfaix/neotest-gtest", name = "neotest-gtest" },
   { src = "https://github.com/mfussenegger/nvim-jdtls", name = "nvim-jdtls" },
   { src = "https://github.com/mfussenegger/nvim-dap", name = "nvim-dap" },
+  { src = "https://github.com/rcarriga/nvim-dap-ui", name = "nvim-dap-ui" },
   { src = "https://github.com/nvim-telescope/telescope.nvim", name = "telescope" },
   {
     src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim",

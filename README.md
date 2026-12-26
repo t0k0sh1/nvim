@@ -280,8 +280,6 @@ These mappings are available when an LSP server is attached to the buffer.
 
 | Key | Mode | Action |
 | --- | --- | --- |
-| `<leader>ls` | Normal | Find symbols in the current file |
-| `<leader>lS` | Normal | Find symbols in the workspace |
 | `<leader>ca` | Normal, Visual | Show available code actions |
 | `<leader>ci` | Normal | Organize imports |
 | `<leader>cl` | Normal | Show or hide definitions, references, and other LSP locations for the symbol under the cursor |
@@ -299,37 +297,53 @@ Files are also formatted on save.
 
 ### Diagnostics
 
-The `<leader>d` lists stay open while you fix the reported problems. They contain only files
+The `<leader>cD` and `<leader>cb` lists stay open while you fix the reported problems. They contain only files
 that an LSP server or linter has already checked.
 
 | Key | Mode | Action |
 | --- | --- | --- |
 | `<leader>cd` | Normal | Show the diagnostics on the current line |
-| `<leader>dd` | Normal | Show or hide diagnostics for all checked files |
-| `<leader>db` | Normal | Show or hide diagnostics for the current buffer |
+| `<leader>cD` | Normal | Show or hide diagnostics for all checked files |
+| `<leader>cb` | Normal | Show or hide diagnostics for the current buffer |
 
 ### Tests and coverage
 
 | Key | Mode | Action |
 | --- | --- | --- |
-| `<leader>tp` | Normal | Switch between implementation and test files |
-| `<leader>tc` | Normal | Run tests and load coverage |
 | `<leader>ra` | Normal | Run tests in the current file |
-| `<leader>rc` | Normal | Toggle coverage highlighting |
+| `<leader>rc` | Normal | Turn coverage mode on or off |
 | `<leader>rC` | Normal | Show the coverage summary |
 | `<leader>rd` | Normal | Run and debug the nearest test |
 | `<leader>rl` | Normal | Run the previous test again |
 | `<leader>ro` | Normal | Show output for the nearest test |
+| `<leader>rp` | Normal | Switch between implementation and test files |
 | `<leader>rs` | Normal | Stop the nearest test run |
 | `<leader>rS` | Normal | Toggle the test summary |
 | `<leader>rt` | Normal | Run the nearest test |
 | `<leader>rw` | Normal | Start or stop watching tests in the current file |
 
-`<leader>rd` runs the nearest test under nvim-dap. Set a breakpoint first with
-`:DapToggleBreakpoint`; once the test stops there, use `:DapStepOver`,
-`:DapStepInto`, `:DapContinue`, and `:DapToggleRepl`. Debugging works for C++,
-Go, Java, Lua, Python, Rust, and Vitest. The Bun test adapter does not
-support it.
+Turning coverage mode on runs the tests with coverage and highlights the result.
+The statusline shows `COVERAGE (running)` during the run and `COVERAGE` while
+the result is displayed. Editing the code makes the result stale, so it turns
+the mode off; press `<leader>rc` again to measure the new code.
+
+### Debugging
+
+`<leader>rd` runs the nearest test under nvim-dap. Set a breakpoint first; once
+the test stops there, use the keys below. Debugging works for C++, Go, Java, Lua,
+Python, Rust, and Vitest. The Bun test adapter does not support it.
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<leader>db` | Normal | Set or remove a breakpoint on the current line |
+| `<leader>dB` | Normal | Set a breakpoint with a condition |
+| `<leader>dc` | Normal | Continue, or start a configuration from the project's `.vscode/launch.json` |
+| `<leader>di` | Normal | Step into |
+| `<leader>do` | Normal | Step over |
+| `<leader>dO` | Normal | Step out |
+| `<leader>dr` | Normal | Show or hide the debugger REPL |
+| `<leader>dt` | Normal | Terminate the debug session |
+| `<leader>du` | Normal | Show or hide the debug UI |
 
 ### Markdown
 
@@ -339,8 +353,8 @@ support it.
 
 ### LaTeX
 
-vimtex's mappings use `<leader>x` instead of `<localleader>l`, which would
-overlap the LSP group. Only the most used ones are listed; see `:help
+vimtex's mappings use `<leader>x` instead of the default
+`<localleader>l`. Only the most used ones are listed; see `:help
 vimtex-default-mappings` for the rest.
 
 | Key | Mode | Action |

@@ -185,18 +185,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       buf = ev.buf,
       desc = "Rename Symbol",
     })
-    vim.keymap.set("n", "<leader>ls", function()
-      require("telescope.builtin").lsp_document_symbols()
-    end, {
-      buf = ev.buf,
-      desc = "Document Symbols",
-    })
-    vim.keymap.set("n", "<leader>lS", function()
-      require("telescope.builtin").lsp_dynamic_workspace_symbols()
-    end, {
-      buf = ev.buf,
-      desc = "Workspace Symbols",
-    })
 
     -- Code Actions
     vim.keymap.set({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, {

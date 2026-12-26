@@ -34,6 +34,11 @@ require('lualine').setup({
     lualine_x = {
       {
         function()
+          return require('plugins.coverage').status()
+        end,
+      },
+      {
+        function()
           return vim.g.copilot_enabled == 0 and "" or " COPILOT"
         end,
       },

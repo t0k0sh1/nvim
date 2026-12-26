@@ -77,3 +77,32 @@ dap.adapters["local-lua"] = {
     on_config(vim.tbl_extend("keep", config, { extensionPath = lua_debugger }))
   end,
 }
+
+local dapui = require("dapui")
+dapui.setup()
+
+vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "Toggle Breakpoint" })
+vim.keymap.set("n", "<leader>dB", function()
+  vim.ui.input({ prompt = "Breakpoint condition: " }, function(condition)
+    if condition and condition ~= "" then
+      dap.set_breakpoint(condition)
+    end
+  end)
+end, { desc = "Set Conditional Breakpoint" })
+vim.keymap.set("n", "<leader>dc", dap.continue, { desc = "Start / Continue" })
+vim.keymap.set("n", "<leader>di", dap.step_into, { desc = "Step Into" })
+vim.keymap.set("n", "<leader>do", dap.step_over, { desc = "Step Over" })
+vim.keymap.set("n", "<leader>dO", dap.step_out, { desc = "Step Out" })
+vim.keymap.set("n", "<leader>dr", dap.repl.toggle, { desc = "Toggle REPL" })
+vim.keymap.set("n", "<leader>dt", dap.terminate, { desc = "Terminate" })
+vim.keymap.set("n", "<leader>du", dapui.toggle, { desc = "Toggle Debug UI" })
+
+-- debugger windows cannot be restored from a session, so close them before saving it
+vim.api.nvim_create_autocmd("User", {
+  group = vim.api.nvim_create_augroup("UserDapSession", { clear = true }),
+  pattern = "PersistenceSavePre",
+  callback = function()
+    dapui.close()
+    dap.repl.close()
+  end,
+})

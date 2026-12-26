@@ -113,7 +113,7 @@ end, { desc = "Search word without jumping" })
 keymap.set("n", "<ESC>", ":nohlsearch<Bar>:echo<CR>", opts)
 
 -- switch between an implementation and its test, creating the pair when needed
-vim.keymap.set("n", "<leader>tp", require("core.testing_pair").switch, {
+vim.keymap.set("n", "<leader>rp", require("core.testing_pair").switch, {
   desc = "Switch Testing Pair",
 })
 
@@ -139,8 +139,7 @@ vim.keymap.set("n", "<leader>rw", test_runner.toggle_watch, { desc = "Watch Test
 
 -- run and inspect coverage
 local coverage = require("plugins.coverage")
-vim.keymap.set("n", "<leader>tc", coverage.run, { desc = "Test Coverage" })
-vim.keymap.set("n", "<leader>rc", coverage.toggle, { desc = "Toggle Coverage" })
+vim.keymap.set("n", "<leader>rc", coverage.toggle, { desc = "Toggle Coverage Mode" })
 vim.keymap.set("n", "<leader>rC", coverage.summary, { desc = "Coverage Summary" })
 
 vim.keymap.set("n", "<leader>mp", function()

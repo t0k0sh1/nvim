@@ -1,7 +1,7 @@
 require("trouble").setup()
 
-vim.keymap.set("n", "<leader>dd", "<cmd>Trouble diagnostics toggle<cr>", { desc = "Diagnostics (All Files)" })
-vim.keymap.set("n", "<leader>db", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", { desc = "Diagnostics (Buffer)" })
+vim.keymap.set("n", "<leader>cD", "<cmd>Trouble diagnostics toggle<cr>", { desc = "Diagnostics (All Files)" })
+vim.keymap.set("n", "<leader>cb", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", { desc = "Diagnostics (Buffer)" })
 vim.keymap.set(
   "n",
   "<leader>cl",
