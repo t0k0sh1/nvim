@@ -47,6 +47,7 @@ require("core.options")
 require("plugins.dap")
 require("plugins.testing")
 require("core.keymaps")
+require("core.toggles")
 require("core.autocmds")
 
 -- load core plugins

@@ -116,6 +116,10 @@
       "rev": "966d58c6cf5007a5ba3f668956a8a14c98aac34a",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
+    "showkeys": {
+      "rev": "cb0a50296f11f1e585acffba8c253b9e8afc1f84",
+      "src": "https://github.com/nvzone/showkeys"
+    },
     "telescope": {
       "rev": "1e1bab730218eaf97fce743be3f56e51075928ac",
       "src": "https://github.com/nvim-telescope/telescope.nvim"

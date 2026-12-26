@@ -17,5 +17,6 @@ which_key.add({
   { "<leader>q", group = "quit/session" },
   { "<leader>r", group = "run test" },
   { "<leader>t", group = "test" },
+  { "<leader>u", group = "toggles" },
   { "<leader>x", group = "latex" },
 })

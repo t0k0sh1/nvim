@@ -19,6 +19,9 @@ vim.opt.shiftwidth = 2
 vim.opt.tabstop = 2
 vim.opt.breakindent = true
 
+-- do not report Japanese text as misspelled when spell checking is on
+vim.opt.spelllang = { "en", "cjk" }
+
 -- search settings
 vim.opt.ignorecase = true
 vim.opt.inccommand = "split"

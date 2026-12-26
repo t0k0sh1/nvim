@@ -211,6 +211,17 @@ The statusline shows ` COPILOT` while Copilot is enabled and hides it while
 suggestions are disabled. LSP features and the rest of the editor remain
 unchanged.
 
+### Toggles
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<leader>uh` | Normal | Inlay hints, when supported by the LSP server |
+| `<leader>uk` | Normal | On-screen display of pressed keys |
+| `<leader>ul` | Normal | Diagnostic messages below the affected lines |
+| `<leader>us` | Normal | Spell checking in the current window |
+| `<leader>uu` | Normal | Undo tree; moving the cursor in it changes the undo state |
+| `<leader>uw` | Normal | Line wrapping in the current window |
+
 ### Sessions
 
 Open files and window layouts are saved per directory and Git branch when Neovim
@@ -271,7 +282,6 @@ These mappings are available when an LSP server is attached to the buffer.
 | --- | --- | --- |
 | `<leader>ls` | Normal | Find symbols in the current file |
 | `<leader>lS` | Normal | Find symbols in the workspace |
-| `<leader>lh` | Normal | Toggle inlay hints when supported by the LSP server |
 | `<leader>ca` | Normal, Visual | Show available code actions |
 | `<leader>ci` | Normal | Organize imports |
 | `<leader>cl` | Normal | Show or hide definitions, references, and other LSP locations for the symbol under the cursor |

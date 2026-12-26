@@ -68,6 +68,7 @@ local specs = {
   { src = "https://github.com/lervag/vimtex", name = "vimtex" },
   { src = "https://github.com/folke/persistence.nvim", name = "persistence" },
   { src = "https://github.com/folke/trouble.nvim", name = "trouble" },
+  { src = "https://github.com/nvzone/showkeys", name = "showkeys" },
 }
 
 vim.api.nvim_create_autocmd("PackChanged", {
