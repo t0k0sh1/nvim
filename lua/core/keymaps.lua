@@ -1,22 +1,21 @@
 local keymap = vim.keymap
-local opts = { noremap = true, silent = true }
 
 -- do not deleted a character to the buffer
-keymap.set("n", "x", '"_x')
+keymap.set("n", "x", '"_x', { desc = "Delete Character Without Copying" })
 
 -- increment/decrement
-keymap.set("n", "+", "<C-a>")
-keymap.set("n", "-", "<C-x>")
+keymap.set("n", "+", "<C-a>", { desc = "Increment Number" })
+keymap.set("n", "-", "<C-x>", { desc = "Decrement Number" })
 
 -- select all
-keymap.set("n", "<C-a>", "gg<S-v>G")
+keymap.set("n", "<C-a>", "gg<S-v>G", { desc = "Select All" })
 
--- indent and unindent
-keymap.set("v", "<", "<gv", opts)
-keymap.set("v", ">", ">gv", opts)
+-- indent and unindent; "x" leaves Select mode alone so snippet placeholders accept < and >
+keymap.set("x", "<", "<gv", { silent = true, desc = "Unindent" })
+keymap.set("x", ">", ">gv", { silent = true, desc = "Indent" })
 
 -- save file and quit
-keymap.set("n", "<Leader>w", ":update<Return>", opts)
+keymap.set("n", "<Leader>w", ":update<Return>", { silent = true, desc = "Save" })
 keymap.set("n", "<Leader>qq", ":quit<Return>", {
   noremap = true,
   silent = true,
@@ -87,8 +86,8 @@ for direction, control_code in pairs(window_directions) do
 end
 
 -- move buffer
-keymap.set("n", "<S-h>", ":bprevious<CR>", opts)
-keymap.set("n", "<S-l>", ":bnext<CR>", opts)
+keymap.set("n", "<S-h>", ":bprevious<CR>", { silent = true, desc = "Previous Buffer" })
+keymap.set("n", "<S-l>", ":bnext<CR>", { silent = true, desc = "Next Buffer" })
 
 -- close buffer(s)
 local buffers = require("core.buffers")
@@ -100,17 +99,17 @@ keymap.set("n", "<leader>bo", buffers.close_others, { desc = "Close Other Buffer
 keymap.set("n", "<leader>bP", buffers.toggle_pin, { desc = "Toggle Buffer Pin" })
 
 -- center cursor after search
-keymap.set("n", "n", "nzz", opts)
-keymap.set("n", "N", "Nzz", opts)
+keymap.set("n", "n", "nzz", { silent = true, desc = "Next Search Match" })
+keymap.set("n", "N", "Nzz", { silent = true, desc = "Previous Search Match" })
 
 -- search the word under the cursor without jumping (start `cgn` from the current match)
 keymap.set("n", "<leader>*", function()
   vim.fn.setreg("/", "\\<" .. vim.fn.expand("<cword>") .. "\\>")
   vim.o.hlsearch = true
-end, { desc = "Search word without jumping" })
+end, { desc = "Search Word Without Jumping" })
 
 -- cancel search highlighting with ESC
-keymap.set("n", "<ESC>", ":nohlsearch<Bar>:echo<CR>", opts)
+keymap.set("n", "<ESC>", ":nohlsearch<Bar>:echo<CR>", { silent = true, desc = "Clear Search Highlighting" })
 
 -- switch between an implementation and its test, creating the pair when needed
 vim.keymap.set("n", "<leader>rp", require("core.testing_pair").switch, {
@@ -153,7 +152,7 @@ end, { desc = "Markdown Preview" })
 -- smoka7/hop.nvim
 local status, _ = pcall(require, "hop")
 if status then
-  vim.keymap.set("n", "<leader><leader>", "<cmd>HopWord<CR>", opts)
+  vim.keymap.set("n", "<leader><leader>", "<cmd>HopWord<CR>", { silent = true, desc = "Jump to Word" })
 end
 
 -- nvim-telescope/telescope.nvim
@@ -218,4 +217,4 @@ vim.keymap.set("n", "<leader>gs", function()
   })
 end, { desc = "Git Status" })
 
-vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], opts)
+vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { silent = true, desc = "Leave Terminal Mode" })

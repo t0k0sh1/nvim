@@ -6,15 +6,15 @@ which_key.setup({
 })
 
 which_key.add({
-  { "<leader>b", group = "buffer" },
-  { "<leader>c", group = "code" },
-  { "<leader>d", group = "debug" },
-  { "<leader>f", group = "find" },
-  { "<leader>g", group = "git" },
-  { "<leader>h", group = "git hunk" },
-  { "<leader>m", group = "markdown" },
-  { "<leader>q", group = "quit/session" },
-  { "<leader>r", group = "run tests / coverage" },
-  { "<leader>u", group = "toggles" },
-  { "<leader>x", group = "latex" },
+  { "<leader>b", group = "Buffers" },
+  { "<leader>c", group = "Code" },
+  { "<leader>d", group = "Debug" },
+  { "<leader>f", group = "Find" },
+  { "<leader>g", group = "Git" },
+  { "<leader>h", group = "Git hunks" },
+  { "<leader>m", group = "Markdown" },
+  { "<leader>q", group = "Session / quit" },
+  { "<leader>r", group = "Run tests / coverage" },
+  { "<leader>u", group = "Toggles" },
+  { "<leader>x", group = "LaTeX" },
 })

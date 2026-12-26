@@ -157,7 +157,6 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
   callback = function(ev)
-    local opts = { buf = ev.buf }
     local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
 
     if client:supports_method("textDocument/completion") then
@@ -175,12 +174,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     -- LSP navigation and information
-    vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-    vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
-    vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
-    vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
-    vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-    vim.keymap.set("i", "<C-k>", vim.lsp.buf.signature_help, opts)
+    vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buf = ev.buf, desc = "Go to Definition" })
+    vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buf = ev.buf, desc = "Go to Declaration" })
+    vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { buf = ev.buf, desc = "Go to Implementation" })
+    vim.keymap.set("n", "K", vim.lsp.buf.hover, { buf = ev.buf, desc = "Show Documentation" })
+    vim.keymap.set("i", "<C-k>", vim.lsp.buf.signature_help, { buf = ev.buf, desc = "Show Signature Help" })
     vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, {
       buf = ev.buf,
       desc = "Rename Symbol",
@@ -226,10 +224,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
     vim.keymap.set("n", "[d", function()
       vim.diagnostic.jump({ count = -1, on_jump = show_diagnostic })
-    end, opts)
+    end, { buf = ev.buf, desc = "Previous Diagnostic" })
     vim.keymap.set("n", "]d", function()
       vim.diagnostic.jump({ count = 1, on_jump = show_diagnostic })
-    end, opts)
+    end, { buf = ev.buf, desc = "Next Diagnostic" })
   end,
 })
 

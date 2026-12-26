@@ -413,7 +413,7 @@ These mappings are available when an LSP server is attached to the buffer.
 | `gd` | Normal | Go to definition, including CSS classes used in HTML/JSX/TSX |
 | `gD` | Normal | Go to declaration |
 | `gi` | Normal | Go to implementation |
-| `gr` | Normal | Show references |
+| `grr` | Normal | Show references |
 | `K` | Normal | Show documentation for the symbol under the cursor |
 | `<C-k>` | Insert | Show signature help |
 
@@ -444,6 +444,7 @@ Depending on the terminal, `<C-i>` and `<Tab>` may be treated as the same key.
 | --- | --- | --- |
 | `n` | Normal | Go to the next search match and center it |
 | `N` | Normal | Go to the previous search match and center it |
+| `<leader>*` | Normal | Highlight the word under the cursor without jumping |
 | `<Esc>` | Normal | Clear search highlighting |
 
 ### Comments
