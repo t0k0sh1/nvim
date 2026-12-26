@@ -69,6 +69,7 @@ local specs = {
   { src = "https://github.com/folke/persistence.nvim", name = "persistence" },
   { src = "https://github.com/folke/trouble.nvim", name = "trouble" },
   { src = "https://github.com/nvzone/showkeys", name = "showkeys" },
+  { src = "https://github.com/mbbill/undotree", name = "undotree" },
 }
 
 vim.api.nvim_create_autocmd("PackChanged", {

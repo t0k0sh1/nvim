@@ -219,7 +219,7 @@ unchanged.
 | `<leader>uk` | Normal | On-screen display of pressed keys |
 | `<leader>ul` | Normal | Diagnostic messages below the affected lines |
 | `<leader>us` | Normal | Spell checking in the current window |
-| `<leader>uu` | Normal | Undo tree; moving the cursor in it changes the undo state |
+| `<leader>uu` | Normal | Undo tree and diff on the left; `<CR>` in the tree restores the selected state |
 | `<leader>uw` | Normal | Line wrapping in the current window |
 
 ### Sessions
