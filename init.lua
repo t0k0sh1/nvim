@@ -23,6 +23,14 @@ vim.g.mkdp_filetypes = { "markdown" }
 vim.g.mkdp_auto_start = 0
 vim.g.mkdp_auto_close = 1
 vim.g.mkdp_open_to_the_world = 0
+vim.g.mkdp_markdown_css = vim.fs.joinpath(vim.fn.stdpath("config"), "config", "markdown-preview.css")
+-- Widen Mermaid diagrams by spacing elements out, without scaling the text.
+vim.g.mkdp_preview_options = {
+  maid = {
+    flowchart = { nodeSpacing = 150 },
+    sequence = { actorMargin = 200 },
+  },
+}
 
 -- vimtex reads these when it loads, so set them before installing plugins.
 -- Group vimtex's mappings under <leader>x instead of the default <localleader>l.

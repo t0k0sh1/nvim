@@ -1,0 +1,17 @@
+/*
+ * The double slash is intentional: the preview server replaces
+ * /_static/markdown.css with this file, so importing that exact path would
+ * import this file again. The extra slash reaches the bundled stylesheet.
+ */
+@import url("/_static//markdown.css");
+
+/* Override the bundled 900px limit. */
+#page-ctn {
+  max-width: 95%;
+}
+
+/* Mermaid diagrams narrower than the page are left-aligned by default. */
+.mermaid > svg {
+  display: block;
+  margin: 0 auto;
+}
