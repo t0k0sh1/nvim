@@ -51,6 +51,9 @@ local toggles = {
   ["<leader>hB"] = function()
     return require("gitsigns.config").config.current_line_blame
   end,
+  ["<leader>mr"] = function()
+    return require("render-markdown").get()
+  end,
   ["<leader>rc"] = function()
     return require("plugins.coverage").status() ~= ""
   end,

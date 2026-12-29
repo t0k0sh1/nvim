@@ -42,6 +42,7 @@ sudo apt-get install --yes \
   default-jdk \
   fd-find \
   git \
+  imagemagick \
   jq \
   lua-busted \
   lua5.4 \
@@ -144,6 +145,7 @@ npm install --global \
   eslint \
   @markuplint/jsx-parser \
   @markuplint/react-spec \
+  @mermaid-js/mermaid-cli \
   markdownlint-cli2 \
   markuplint \
   oxlint \

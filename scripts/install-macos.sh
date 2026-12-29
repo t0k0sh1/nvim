@@ -28,6 +28,7 @@ packages=(
   google-java-format
   googletest
   gopls
+  imagemagick
   jdtls
   lua
   lua-language-server
@@ -35,6 +36,7 @@ packages=(
   llvm@22
   marksman
   markdownlint-cli2
+  mermaid-cli
   neovim
   neovim-remote
   ninja

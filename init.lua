@@ -70,6 +70,8 @@ require("plugins.diffview")
 require("plugins.neogit")
 require("plugins.persistence")
 require("plugins.trouble")
+require("plugins.render-markdown")
+require("plugins.snacks")
 
 -- load coding plugins
 require("plugins.copilot")

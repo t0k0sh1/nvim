@@ -63,6 +63,8 @@ local specs = {
   { src = "https://github.com/rachartier/tiny-cmdline.nvim", name = "tiny-cmdline" },
   { src = "https://github.com/folke/which-key.nvim", name = "which-key" },
   { src = "https://github.com/iamcco/markdown-preview.nvim", name = "markdown-preview" },
+  { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim", name = "render-markdown" },
+  { src = "https://github.com/folke/snacks.nvim", name = "snacks" },
   { src = "https://github.com/Jezda1337/nvim-html-css", name = "html-css" },
   { src = "https://github.com/NeogitOrg/neogit", name = "neogit" },
   { src = "https://github.com/sindrets/diffview.nvim", name = "diffview" },

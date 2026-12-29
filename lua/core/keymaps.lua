@@ -149,6 +149,14 @@ vim.keymap.set("n", "<leader>mp", function()
   vim.cmd("MarkdownPreviewToggle")
 end, { desc = "Markdown Preview" })
 
+vim.keymap.set("n", "<leader>mr", function()
+  if vim.bo.filetype ~= "markdown" then
+    vim.notify("Markdown rendering is available only in Markdown buffers", vim.log.levels.WARN)
+    return
+  end
+  require("render-markdown").toggle()
+end, { desc = "Toggle Markdown Rendering" })
+
 -- smoka7/hop.nvim
 local status, _ = pcall(require, "hop")
 if status then

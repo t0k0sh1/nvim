@@ -74,6 +74,14 @@ local groups = {
     },
   },
   {
+    name = "Mermaid diagrams inside Neovim",
+    optional = true,
+    tools = {
+      { "mmdc", "rendering Mermaid diagrams" },
+      { "magick", "converting images; ImageMagick 6 provides convert instead" },
+    },
+  },
+  {
     name = "Test and coverage tools",
     optional = true,
     tools = {

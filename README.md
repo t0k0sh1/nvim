@@ -350,6 +350,12 @@ Python, Rust, and Vitest. The Bun test adapter does not support it.
 | Key | Mode | Action |
 | --- | --- | --- |
 | `<leader>mp` | Normal | Toggle the browser preview for the current Markdown file |
+| `<leader>mr` | Normal | Toggle formatted Markdown inside Neovim |
+
+Mermaid diagrams also appear below their code blocks in terminals that support
+the Kitty graphics protocol, such as Ghostty, Kitty and Rex. This needs `mmdc`
+and ImageMagick, which the setup scripts install. On macOS, `mmdc` also needs
+Google Chrome in `/Applications`. `<leader>mr` does not hide the diagrams.
 
 ### LaTeX
 
