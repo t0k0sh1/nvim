@@ -21,3 +21,41 @@ require("snacks").setup({
     math = { enabled = false },
   },
 })
+
+-- Use the whole window for Mermaid sequence diagrams, and keep doc.max_width for
+-- everything else. The width travels in the file name, because snacks passes
+-- only that on to the placement.
+local MAX_HEIGHT = Snacks.image.config.doc.max_height
+
+local function text_area(buf)
+  local columns, lines = math.huge, MAX_HEIGHT
+  for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+    local info = vim.fn.getwininfo(win)[1]
+    columns = math.min(columns, info.width - info.textoff)
+    lines = math.min(lines, info.height)
+  end
+  return columns, lines
+end
+
+Snacks.image.doc.transforms.mermaid = function(img, ctx)
+  local columns, lines = text_area(ctx.buf)
+  if not img.content or columns == math.huge then
+    return
+  end
+  local terminal = Snacks.image.terminal.size()
+  local height = lines * 8 * terminal.cell_height / terminal.cell_width
+  local content = require("core.mermaid").widen_sequence(img.content, columns, height)
+  if content then
+    img.content = content
+    img.content_id = ("%s-sequence%d"):format(vim.fn.sha256(content):sub(1, 8), columns)
+  end
+end
+
+local new_placement = Snacks.image.placement.new
+Snacks.image.placement.new = function(buf, src, opts)
+  local columns = src:match("%-sequence(%d+)%-content%.chart%.mmd$")
+  if columns then
+    opts.max_width = tonumber(columns)
+  end
+  return new_placement(buf, src, opts)
+end
