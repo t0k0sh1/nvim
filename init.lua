@@ -15,6 +15,7 @@ require("core.path")
 vim.g.copilot_no_tab_map = true
 vim.g.copilot_filetypes = {
   markdown = false,
+  quarkdown = false,
   text = false,
   env = false,
 }
@@ -81,9 +82,10 @@ require("plugins.conform")
 require("plugins.lint")
 require("plugins.html-css")
 
--- add filetype for .gotmpl files
+-- add filetypes for .gotmpl and Quarkdown files
 vim.filetype.add({
   extension = {
     gotmpl = "gotmpl",
+    qd = "quarkdown",
   },
 })

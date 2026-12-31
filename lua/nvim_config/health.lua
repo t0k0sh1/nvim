@@ -22,6 +22,7 @@ local groups = {
       { "jdtls", "Java" },
       { "lua-language-server", "Lua" },
       { "marksman", "Markdown" },
+      { "quarkdown", "Quarkdown editing and preview", true },
       { "oxlint", "JavaScript/TypeScript projects without Biome" },
       { "pyrefly", "Python type checking" },
       { "ruff", "Python linting" },

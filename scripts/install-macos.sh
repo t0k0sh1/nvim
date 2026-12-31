@@ -47,6 +47,7 @@ packages=(
   prettierd
   pyrefly
   python
+  quarkdown-labs/quarkdown/quarkdown
   ripgrep
   ruff
   shellcheck

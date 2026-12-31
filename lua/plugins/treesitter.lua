@@ -28,6 +28,9 @@ end, {
   desc = "Install the configured Tree-sitter parsers",
 })
 
+-- Quarkdown has no parser of its own; its language server highlights function calls.
+vim.treesitter.language.register("markdown", "quarkdown")
+
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("TreeSitterHighlight", { clear = true }),
   pattern = {
@@ -50,6 +53,7 @@ vim.api.nvim_create_autocmd("FileType", {
     "lua",
     "java",
     "markdown",
+    "quarkdown",
   },
   callback = function(args)
     -- Missing parsers should not interrupt editing. Install them explicitly

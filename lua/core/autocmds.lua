@@ -143,14 +143,14 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("MarkdownDisplay", { clear = true }),
-  pattern = "markdown",
+  pattern = { "markdown", "quarkdown" },
   callback = function(args)
     vim.bo[args.buf].textwidth = 0
     vim.wo.wrap = true
     vim.wo.linebreak = true
     vim.wo.breakindent = true
   end,
-  desc = "Wrap Markdown at word boundaries without changing the file",
+  desc = "Wrap Markdown and Quarkdown at word boundaries without changing the file",
 })
 
 -- Keymaps after LSP attaches to a buffer

@@ -349,13 +349,27 @@ Python, Rust, and Vitest. The Bun test adapter does not support it.
 
 | Key | Mode | Action |
 | --- | --- | --- |
-| `<leader>mp` | Normal | Toggle the browser preview for the current Markdown file |
+| `<leader>mp` | Normal | Toggle the browser preview for the current Markdown or Quarkdown file |
 | `<leader>mr` | Normal | Toggle formatted Markdown inside Neovim |
 
 Mermaid diagrams also appear below their code blocks in terminals that support
 the Kitty graphics protocol, such as Ghostty, Kitty and Rex. This needs `mmdc`
 and ImageMagick, which the setup scripts install. On macOS, `mmdc` also needs
 Google Chrome in `/Applications`. `<leader>mr` does not hide the diagrams.
+
+### Quarkdown
+
+`.qd` files get completion and hover documentation from `quarkdown
+language-server`. It reports no diagnostics; errors such as an unknown function
+appear in the preview.
+
+`<leader>mp` starts `quarkdown compile --preview --watch`, which refreshes the
+browser after each save. Pressing it again, deleting the buffer or quitting
+Neovim stops it. The preview's output is temporary; to keep a PDF, run
+`quarkdown compile file.qd --pdf`.
+
+The macOS setup script installs Quarkdown. On Ubuntu, install it separately; see
+the [Quarkdown repository](https://github.com/iamgio/quarkdown).
 
 ### LaTeX
 

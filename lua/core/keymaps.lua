@@ -142,12 +142,16 @@ vim.keymap.set("n", "<leader>rc", coverage.toggle, { desc = "Toggle Coverage Mod
 vim.keymap.set("n", "<leader>rC", coverage.summary, { desc = "Coverage Summary" })
 
 vim.keymap.set("n", "<leader>mp", function()
+  if vim.bo.filetype == "quarkdown" then
+    require("core.quarkdown").toggle_preview()
+    return
+  end
   if vim.bo.filetype ~= "markdown" then
-    vim.notify("Markdown preview is available only in Markdown buffers", vim.log.levels.WARN)
+    vim.notify("Preview is available only in Markdown and Quarkdown buffers", vim.log.levels.WARN)
     return
   end
   vim.cmd("MarkdownPreviewToggle")
-end, { desc = "Markdown Preview" })
+end, { desc = "Markdown / Quarkdown Preview" })
 
 vim.keymap.set("n", "<leader>mr", function()
   if vim.bo.filetype ~= "markdown" then

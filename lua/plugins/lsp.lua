@@ -97,6 +97,13 @@ if vim.lsp.config then
   -- Markdown
   vim.lsp.config("marksman", {})
 
+  -- Quarkdown
+  vim.lsp.config("quarkdown", {
+    cmd = { "quarkdown", "language-server" },
+    filetypes = { "quarkdown" },
+    root_markers = { ".git" },
+  })
+
   -- Dockerfile / Docker Compose / Docker Bake
   vim.lsp.config("docker_language_server", {})
 
@@ -202,6 +209,7 @@ if vim.lsp.config then
     "tombi",
     "bashls",
     "marksman",
+    "quarkdown",
     "texlab",
     "docker_language_server",
     "rust_analyzer",
