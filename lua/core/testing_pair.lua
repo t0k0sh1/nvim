@@ -11,11 +11,9 @@ local function normalize(path)
 end
 
 local function java_contents(target)
-  local package_parts = vim.split(target.relative_dir, "/", { plain = true, trimempty = true })
   local lines = {}
-
-  if #package_parts > 0 then
-    table.insert(lines, "package " .. table.concat(package_parts, ".") .. ";")
+  if target.package then
+    table.insert(lines, "package " .. target.package .. ";")
     table.insert(lines, "")
   end
 
@@ -25,9 +23,20 @@ local function java_contents(target)
   return lines
 end
 
-local function java_resolve(path)
-  local source_marker = "/src/main/java/"
-  local test_marker = "/src/test/java/"
+local function kotlin_contents(target)
+  local lines = {}
+  if target.package then
+    table.insert(lines, "package " .. target.package)
+    table.insert(lines, "")
+  end
+
+  table.insert(lines, "class " .. target.class_name)
+  return lines
+end
+
+local function jvm_resolve(path, language, extension)
+  local source_marker = "/src/main/" .. language .. "/"
+  local test_marker = "/src/test/" .. language .. "/"
   local marker, replacement, kind
 
   if path:find(source_marker, 1, true) then
@@ -39,7 +48,7 @@ local function java_resolve(path)
     replacement = source_marker
     kind = "source"
   else
-    return nil, "Java file is not under src/main/java or src/test/java"
+    return nil, ("File is not under src/main/%s or src/test/%s"):format(language, language)
   end
 
   local before, relative = path:match("^(.-)" .. vim.pesc(marker) .. "(.+)$")
@@ -49,9 +58,9 @@ local function java_resolve(path)
   end
 
   local filename = vim.fs.basename(relative)
-  local class_name = filename:match("^(.+)%.java$")
+  local class_name = filename:match("^(.+)%." .. extension .. "$")
   if not class_name then
-    return nil, "Current file is not a Java source file"
+    return nil, "Current file is not a ." .. extension .. " source file"
   end
 
   if kind == "test" then
@@ -63,15 +72,39 @@ local function java_resolve(path)
     end
   end
 
-  local target_relative = relative_dir == "" and (class_name .. ".java")
-    or (relative_dir .. "/" .. class_name .. ".java")
+  local target_name = class_name .. "." .. extension
+  local target_relative = relative_dir == "" and target_name or (relative_dir .. "/" .. target_name)
 
   return {
     path = before .. replacement .. target_relative,
     kind = kind,
     class_name = class_name,
-    relative_dir = relative_dir,
+    package = relative_dir ~= "" and relative_dir:gsub("/", ".") or nil,
   }
+end
+
+local function java_resolve(path)
+  return jvm_resolve(path, "java", "java")
+end
+
+local function kotlin_package(path)
+  for _, line in ipairs(vim.fn.readfile(path)) do
+    local package_name = line:match("^%s*package%s+([%w_.`]+)")
+    if package_name then
+      return package_name
+    end
+  end
+end
+
+local function kotlin_resolve(path)
+  local target, err = jvm_resolve(path, "kotlin", "kt")
+  if not target then
+    return nil, err
+  end
+
+  -- Kotlin files may omit the common root package from their directory.
+  target.package = vim.fn.filereadable(path) == 1 and kotlin_package(path) or nil
+  return target
 end
 
 local function python_root(path)
@@ -368,6 +401,11 @@ end
 M.register("java", {
   resolve = java_resolve,
   contents = java_contents,
+})
+
+M.register("kotlin", {
+  resolve = kotlin_resolve,
+  contents = kotlin_contents,
 })
 
 M.register("python", {

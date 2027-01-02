@@ -53,12 +53,31 @@ into `~/.local/share/palantir-java-format/lib` and writes a wrapper to
 - A `NoClassDefFoundError` at startup means a dependency jar is missing from
   `lib`; rerun the script.
 
+### Kotlin
+
+`*.kt` files use JetBrains' `kotlin-lsp` (alpha) and the `kotlin` Tree-sitter
+parser, and `<leader>cf` formats them with `ktlint`. `*.kts` files, including
+`*.gradle.kts`, only get highlighting and formatting, because the language server
+does not analyze them yet.
+
+Kotlin files are not formatted on save, because `ktlint` can take longer than a
+save may block.
+
+The language server imports the Gradle or Maven project when it starts. The
+first import downloads the project's dependencies, and completion and
+diagnostics only work once it has finished.
+
+On macOS, Gatekeeper blocks the server because JetBrains does not notarize it.
+After installing or updating it, run `kotlin-lsp --help` and allow the blocked
+file under System Settings → Privacy & Security. Repeat this for each file that
+macOS reports.
+
 ### Gradle build scripts
 
 `*.gradle` files (Groovy DSL) get completion, an outline, and syntax errors from
-Microsoft's `gradle-language-server`. Kotlin DSL files (`*.gradle.kts`) are not
-supported. Both setup scripts also run this script, which builds the server from
-source and needs Java 17 or later and Node.js:
+Microsoft's `gradle-language-server`. Kotlin DSL files (`*.gradle.kts`) are
+covered by the Kotlin section above. Both setup scripts also run this script,
+which builds the server from source and needs Java 17 or later and Node.js:
 
 ```sh
 ./scripts/install-gradle-language-server.sh
@@ -306,7 +325,7 @@ These mappings are available when an LSP server is attached to the buffer.
 
 ### Formatting
 
-Files are also formatted on save, except Gradle build scripts.
+Files are also formatted on save, except Gradle build scripts and Kotlin.
 
 | Key | Mode | Action |
 | --- | --- | --- |

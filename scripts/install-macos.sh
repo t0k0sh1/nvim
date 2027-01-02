@@ -30,6 +30,7 @@ packages=(
   gopls
   imagemagick
   jdtls
+  ktlint
   lua
   lua-language-server
   luarocks
@@ -63,6 +64,9 @@ packages=(
 )
 
 brew install "${packages[@]}"
+
+# The first launch needs approval in System Settings; see README.
+brew install --cask kotlin-lsp
 
 # Skim is vimtex's PDF viewer with SyncTeX support.
 brew install --cask skim

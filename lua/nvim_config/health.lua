@@ -21,6 +21,7 @@ local groups = {
       { "gopls", "Go" },
       { "gradle-language-server", "Gradle (Groovy DSL)" },
       { "jdtls", "Java" },
+      { "kotlin-lsp", "Kotlin" },
       { "lua-language-server", "Lua" },
       { "marksman", "Markdown" },
       { "quarkdown", "Quarkdown editing and preview", true },
@@ -63,6 +64,7 @@ local groups = {
     tools = {
       { "clang-format", "C/C++ formatting" },
       { "palantir-java-format", "Java formatting" },
+      { "ktlint", "Kotlin formatting" },
       { "markuplint", "HTML and JSX/TSX linting" },
       { "markdownlint-cli2", "Markdown linting" },
       { "npm-groovy-lint", "Gradle (Groovy DSL) formatting" },

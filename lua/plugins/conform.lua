@@ -142,6 +142,7 @@ conform.setup({
     lua = { "stylua" },
     rust = { "rustfmt" },
     java = { "palantir-java-format" },
+    kotlin = { "ktlint" },
     groovy = { "npm-groovy-lint" },
     markdown = { "prettierd", "prettier", stop_after_first = true },
   },
@@ -163,6 +164,9 @@ conform.setup({
   },
 })
 
+-- These formatters start a JVM, which can take seconds, so they do not run on save.
+local slow_format_filetypes = { groovy = true, kotlin = true }
+
 local function format(bufnr, timeout_ms)
   conform.format({
     bufnr = bufnr,
@@ -173,8 +177,8 @@ end
 
 -- in Visual mode, conform formats only the selection
 vim.keymap.set({ "n", "x" }, "<leader>cf", function()
-  local is_groovy = vim.bo.filetype == "groovy"
-  format(vim.api.nvim_get_current_buf(), is_groovy and 30000 or 1000)
+  local is_slow = slow_format_filetypes[vim.bo.filetype]
+  format(vim.api.nvim_get_current_buf(), is_slow and 30000 or 1000)
 end, { desc = "Format Code" })
 
 vim.api.nvim_create_autocmd("BufWritePre", {
@@ -184,8 +188,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     local timings = {}
 
     organize_imports(args.buf, timings)
-    -- npm-groovy-lint takes seconds when its background server is not running.
-    if vim.bo[args.buf].filetype ~= "groovy" then
+    if not slow_format_filetypes[vim.bo[args.buf].filetype] then
       measure(timings, "format", function()
         format(args.buf, 1000)
       end)

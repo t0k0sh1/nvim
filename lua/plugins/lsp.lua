@@ -155,6 +155,14 @@ if vim.lsp.config then
     end,
   })
 
+  -- Kotlin. The kotlin-lsp command is a deprecated launcher next to bin/intellij-server.
+  local kotlin_lsp = vim.fn.exepath("kotlin-lsp")
+  if kotlin_lsp ~= "" then
+    vim.lsp.config("kotlin_lsp", {
+      cmd = { vim.fs.joinpath(vim.fs.dirname(vim.fn.resolve(kotlin_lsp)), "bin", "intellij-server"), "--stdio" },
+    })
+  end
+
   -- C / C++
   vim.lsp.config("clangd", {})
 
@@ -215,6 +223,7 @@ if vim.lsp.config then
     "rust_analyzer",
     "gopls",
     "gradle_ls",
+    "kotlin_lsp",
     "clangd",
     "cl_lsp",
     "biome",

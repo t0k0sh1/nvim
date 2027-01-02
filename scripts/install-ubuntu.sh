@@ -15,6 +15,7 @@ case "$(uname -m)" in
     texlab_arch="x86_64"
     go_arch="amd64"
     rust_target="x86_64-unknown-linux-gnu"
+    kotlin_lsp_suffix=""
     ;;
   aarch64 | arm64)
     nvim_arch="arm64"
@@ -23,6 +24,7 @@ case "$(uname -m)" in
     texlab_arch="aarch64"
     go_arch="arm64"
     rust_target="aarch64-unknown-linux-gnu"
+    kotlin_lsp_suffix="-aarch64"
     ;;
   *)
     echo "Unsupported architecture: $(uname -m)" >&2
@@ -205,6 +207,21 @@ printf '#!/usr/bin/env bash\nexec java -jar "%s" "$@"\n' \
 printf '#!/usr/bin/env bash\n# %s\nexec java -jar "%s" "$@"\n' \
   "${lombok_dir}/lombok.jar" "${lombok_dir}/lombok.jar" > "${local_bin}/lombok"
 chmod +x "${local_bin}/google-java-format" "${local_bin}/lombok"
+
+# Kotlin language server and formatter.
+kotlin_lsp_version="$(curl --fail --location --silent --show-error \
+  https://api.github.com/repos/Kotlin/kotlin-lsp/releases/latest | jq --raw-output '.tag_name | ltrimstr("kotlin-lsp/v")')"
+kotlin_lsp_archive="${temp_dir}/kotlin-lsp.tar.gz"
+curl --fail --location --silent --show-error \
+  "https://download.jetbrains.com/language-server/kotlin-server/${kotlin_lsp_version}/kotlin-server-${kotlin_lsp_version}${kotlin_lsp_suffix}.tar.gz" \
+  --output "$kotlin_lsp_archive"
+rm -rf "${local_opt}/kotlin-lsp"
+mkdir -p "${local_opt}/kotlin-lsp"
+tar -xzf "$kotlin_lsp_archive" --strip-components=1 -C "${local_opt}/kotlin-lsp"
+ln -sfn "${local_opt}/kotlin-lsp/kotlin-lsp.sh" "${local_bin}/kotlin-lsp"
+ktlint_url="$(github_asset_url pinterest/ktlint '^ktlint$')"
+curl --fail --location --silent --show-error "$ktlint_url" --output "${local_bin}/ktlint"
+chmod +x "${local_bin}/ktlint"
 
 # Debug adapters without an apt package.
 "$(dirname "${BASH_SOURCE[0]}")/install-debug-adapters.sh"
