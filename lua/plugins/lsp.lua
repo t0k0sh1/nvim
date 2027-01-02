@@ -17,20 +17,8 @@ if vim.lsp.config then
     },
   })
 
-  -- Define configuration for pyrefly
-  vim.lsp.config("pyrefly", {
-    cmd = { "pyrefly", "lsp" },
-    root_markers = {
-      "pyrefly.toml",
-      "pyproject.toml",
-      "setup.py",
-      "setup.cfg",
-      "requirements.txt",
-      ".git",
-    },
-    -- If you don't need custom options, you can leave settings empty
-    settings = {},
-  })
+  -- Python
+  vim.lsp.config("ty", {})
 
   -- JavaScript / TypeScript. TypeScript 7 ships a native LSP in tsc, while
   -- older projects continue to use typescript-language-server and tsserver.
@@ -188,7 +176,7 @@ if vim.lsp.config then
     end,
   })
 
-  -- Ruff provides Python lint diagnostics; Pyrefly remains the type checker.
+  -- Ruff provides Python lint diagnostics; ty is the type checker.
   vim.lsp.config("ruff", {
     on_attach = function(client)
       client.server_capabilities.hoverProvider = false
@@ -199,7 +187,7 @@ if vim.lsp.config then
   -- This will start the LSP when you open a matching file
   local servers = {
     "lua_ls",
-    "pyrefly",
+    "ty",
     "ts_native",
     "ts_ls",
     "html",

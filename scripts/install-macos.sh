@@ -45,7 +45,6 @@ packages=(
   oxlint
   prettier
   prettierd
-  pyrefly
   python
   quarkdown-labs/quarkdown/quarkdown
   ripgrep
@@ -56,6 +55,7 @@ packages=(
   texlab
   tombi
   tree-sitter
+  ty
   typescript-language-server
   uv
   vscode-langservers-extracted

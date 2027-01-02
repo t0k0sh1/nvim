@@ -1,6 +1,6 @@
 # Python development with Neovim and uv
 
-This example runs Neovim, Python, uv, Pyrefly, Ruff, and pytest inside a Linux
+This example runs Neovim, Python, uv, ty, Ruff, and pytest inside a Linux
 development container. The Neovim configuration from this repository is
 mounted into the container.
 

@@ -129,8 +129,8 @@ if ! command -v uv >/dev/null 2>&1; then
   curl --fail --location --silent --show-error https://astral.sh/uv/install.sh | sh
 fi
 export PATH="${HOME}/.local/bin:${PATH}"
-uv tool install --upgrade pyrefly
 uv tool install --upgrade ruff
+uv tool install --upgrade ty
 uv tool install --upgrade neovim-remote
 
 # Use NodeSource so JavaScript language servers do not depend on Ubuntu's Node version.
