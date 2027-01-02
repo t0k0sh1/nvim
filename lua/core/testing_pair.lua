@@ -198,10 +198,41 @@ local function javascript_resolve(path)
   end
 
   local target_name = kind == "test" and (stem .. ".test." .. extension) or (stem .. "." .. extension)
-  return {
-    path = vim.fs.joinpath(vim.fs.dirname(path), target_name),
-    kind = kind,
-  }
+  local sibling = vim.fs.joinpath(vim.fs.dirname(path), target_name)
+  local root = require("core.javascript_test_runner").root(path)
+  if not root or vim.fn.filereadable(sibling) == 1 then
+    return { path = sibling, kind = kind }
+  end
+
+  root = normalize(root)
+  local relative = path:sub(#root + 2)
+  local test_relative = relative:match("^tests/(.+)$")
+
+  if kind == "test" then
+    local tests_dir = vim.fs.joinpath(root, "tests")
+    if test_relative or vim.fn.isdirectory(tests_dir) == 0 then
+      return { path = sibling, kind = kind }
+    end
+
+    local source_relative = relative:match("^src/(.+)$") or relative
+    return {
+      path = normalize(vim.fs.joinpath(tests_dir, vim.fs.dirname(source_relative), target_name)),
+      kind = kind,
+    }
+  end
+
+  if not test_relative then
+    return { path = sibling, kind = kind }
+  end
+
+  local source_relative = vim.fs.joinpath(vim.fs.dirname(test_relative), target_name)
+  local source_path = normalize(vim.fs.joinpath(root, "src", source_relative))
+  local root_path = normalize(vim.fs.joinpath(root, source_relative))
+  local has_src = vim.fn.isdirectory(vim.fs.joinpath(root, "src")) == 1
+  if vim.fn.filereadable(source_path) == 0 and (vim.fn.filereadable(root_path) == 1 or not has_src) then
+    return { path = root_path, kind = kind }
+  end
+  return { path = source_path, kind = kind }
 end
 
 local function lua_resolve(path)
