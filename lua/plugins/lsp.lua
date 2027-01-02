@@ -143,6 +143,18 @@ if vim.lsp.config then
     },
   })
 
+  -- Gradle (Groovy DSL only)
+  vim.lsp.config("gradle_ls", {
+    -- Completion items carry this client-side command, which only VS Code implements.
+    commands = { ["gradle.completion"] = function() end },
+    root_dir = function(bufnr, on_dir)
+      if not vim.api.nvim_buf_get_name(bufnr):match("%.gradle$") then
+        return
+      end
+      on_dir(vim.fs.root(bufnr, { { "settings.gradle", "settings.gradle.kts", "gradlew" }, "build.gradle", ".git" }))
+    end,
+  })
+
   -- C / C++
   vim.lsp.config("clangd", {})
 
@@ -202,6 +214,7 @@ if vim.lsp.config then
     "docker_language_server",
     "rust_analyzer",
     "gopls",
+    "gradle_ls",
     "clangd",
     "cl_lsp",
     "biome",

@@ -142,6 +142,7 @@ conform.setup({
     lua = { "stylua" },
     rust = { "rustfmt" },
     java = { "palantir-java-format" },
+    groovy = { "npm-groovy-lint" },
     markdown = { "prettierd", "prettier", stop_after_first = true },
   },
   formatters = {
@@ -153,20 +154,27 @@ conform.setup({
         })[1] ~= nil
       end,
     },
+    ["npm-groovy-lint"] = {
+      args = { "--format", "$FILENAME" },
+      condition = function(_, ctx)
+        return vim.endswith(ctx.filename, ".gradle")
+      end,
+    },
   },
 })
 
-local function format(bufnr)
+local function format(bufnr, timeout_ms)
   conform.format({
     bufnr = bufnr,
-    timeout_ms = 1000,
+    timeout_ms = timeout_ms,
     lsp_format = vim.bo[bufnr].filetype == "java" and "never" or "fallback",
   })
 end
 
 -- in Visual mode, conform formats only the selection
 vim.keymap.set({ "n", "x" }, "<leader>cf", function()
-  format(vim.api.nvim_get_current_buf())
+  local is_groovy = vim.bo.filetype == "groovy"
+  format(vim.api.nvim_get_current_buf(), is_groovy and 30000 or 1000)
 end, { desc = "Format Code" })
 
 vim.api.nvim_create_autocmd("BufWritePre", {
@@ -176,9 +184,12 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     local timings = {}
 
     organize_imports(args.buf, timings)
-    measure(timings, "format", function()
-      format(args.buf)
-    end)
+    -- npm-groovy-lint takes seconds when its background server is not running.
+    if vim.bo[args.buf].filetype ~= "groovy" then
+      measure(timings, "format", function()
+        format(args.buf, 1000)
+      end)
+    end
     record_save_profile(args.buf, started, timings)
   end,
 })

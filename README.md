@@ -53,6 +53,23 @@ into `~/.local/share/palantir-java-format/lib` and writes a wrapper to
 - A `NoClassDefFoundError` at startup means a dependency jar is missing from
   `lib`; rerun the script.
 
+### Gradle build scripts
+
+`*.gradle` files (Groovy DSL) get completion, an outline, and syntax errors from
+Microsoft's `gradle-language-server`. Kotlin DSL files (`*.gradle.kts`) are not
+supported. Both setup scripts also run this script, which builds the server from
+source and needs Java 17 or later and Node.js:
+
+```sh
+./scripts/install-gradle-language-server.sh
+```
+
+The server only talks over a named pipe, so the installed wrapper relays it to
+stdio. Completing dependency coordinates sends the typed text to Maven Central.
+
+`<leader>cf` formats with `npm-groovy-lint`. These files are not formatted on
+save, because the first run takes several seconds to start a background server.
+
 ### Debug adapters
 
 Both setup scripts also run `scripts/install-debug-adapters.sh`, which installs
@@ -289,7 +306,7 @@ These mappings are available when an LSP server is attached to the buffer.
 
 ### Formatting
 
-Files are also formatted on save.
+Files are also formatted on save, except Gradle build scripts.
 
 | Key | Mode | Action |
 | --- | --- | --- |

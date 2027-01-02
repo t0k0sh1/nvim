@@ -148,6 +148,7 @@ npm install --global \
   @mermaid-js/mermaid-cli \
   markdownlint-cli2 \
   markuplint \
+  npm-groovy-lint \
   oxlint \
   prettier \
   @fsouza/prettierd \
@@ -207,6 +208,9 @@ chmod +x "${local_bin}/google-java-format" "${local_bin}/lombok"
 
 # Debug adapters without an apt package.
 "$(dirname "${BASH_SOURCE[0]}")/install-debug-adapters.sh"
+
+# Gradle language server, built from source.
+"$(dirname "${BASH_SOURCE[0]}")/install-gradle-language-server.sh"
 
 echo
 echo "Installation complete. Add ${local_bin} to your shell PATH, restart Neovim,"

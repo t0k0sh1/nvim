@@ -93,6 +93,9 @@ luarocks install --local luacov
 # Project rules remain local, while global fallbacks keep linting available.
 npm install --global eslint markuplint @markuplint/jsx-parser @markuplint/react-spec
 
+# Formatter for Gradle build scripts.
+npm install --global npm-groovy-lint
+
 # Lombok is the only Nix-installed editor dependency without a Homebrew formula.
 local_bin="${HOME}/.local/bin"
 lombok_dir="${HOME}/.local/share/lombok"
@@ -107,6 +110,9 @@ chmod +x "${local_bin}/lombok"
 # Debug adapters without a Homebrew formula. lldb-dap ships with Xcode and the
 # Command Line Tools.
 "$(dirname "${BASH_SOURCE[0]}")/install-debug-adapters.sh"
+
+# Gradle language server, built from source.
+"$(dirname "${BASH_SOURCE[0]}")/install-gradle-language-server.sh"
 
 echo
 echo "Installation complete. Restart Neovim, then run :checkhealth nvim_config."
