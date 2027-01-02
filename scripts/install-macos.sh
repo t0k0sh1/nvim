@@ -47,6 +47,7 @@ packages=(
   node
   openjdk@25
   oxlint
+  pgformatter
   prettier
   prettierd
   python
@@ -102,6 +103,10 @@ npm install --global eslint markuplint @markuplint/jsx-parser @markuplint/react-
 
 # Formatter for Gradle build scripts.
 npm install --global npm-groovy-lint
+
+# The Homebrew build of 0.28.2 reports valid statements as syntax errors, because
+# it links a libpg_query version that the server does not support.
+npm install --global @postgres-language-server/cli
 
 # Lombok is the only Nix-installed editor dependency without a Homebrew formula.
 local_bin="${HOME}/.local/bin"

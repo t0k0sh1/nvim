@@ -172,6 +172,13 @@ if vim.lsp.config then
     })
   end
 
+  -- PostgreSQL. Without these settings the server connects to a database on localhost by default.
+  vim.lsp.config("postgres_lsp", {
+    root_markers = { "postgres-language-server.jsonc", ".git" },
+    workspace_required = false,
+    settings = { db = { disableConnection = true } },
+  })
+
   -- C / C++
   vim.lsp.config("clangd", {})
 
@@ -234,6 +241,7 @@ if vim.lsp.config then
     "gopls",
     "gradle_ls",
     "kotlin_lsp",
+    "postgres_lsp",
     "clangd",
     "cl_lsp",
     "biome",

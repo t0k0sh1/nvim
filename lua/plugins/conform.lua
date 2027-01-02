@@ -145,6 +145,7 @@ conform.setup({
     java = { "palantir-java-format" },
     kotlin = { "ktlint" },
     groovy = { "npm-groovy-lint" },
+    sql = { "pg_format" },
     markdown = { "prettierd", "prettier", stop_after_first = true },
   },
   formatters = {

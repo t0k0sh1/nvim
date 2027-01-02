@@ -195,6 +195,15 @@ when it is in one of these places:
 
 Use `:set filetype=yaml.ansible` for other files.
 
+### SQL
+
+`*.sql` files are treated as PostgreSQL. `postgres-language-server` reports
+syntax errors and risky statements, such as a `DELETE` without `WHERE`, and
+`pg_format` formats the files. Projects need no configuration file.
+
+The language server never connects to a database, so completion, hover, and type
+checking are not available.
+
 ### LaTeX
 
 LaTeX editing uses vimtex for compiling, viewing and syntax, and `texlab` for

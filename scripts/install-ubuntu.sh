@@ -53,6 +53,7 @@ sudo apt-get install --yes \
   luarocks \
   llvm \
   ninja-build \
+  pgformatter \
   python3 \
   python3-venv \
   ripgrep \
@@ -151,6 +152,7 @@ npm install --global \
   @markuplint/jsx-parser \
   @markuplint/react-spec \
   @mermaid-js/mermaid-cli \
+  @postgres-language-server/cli \
   markdownlint-cli2 \
   markuplint \
   npm-groovy-lint \
