@@ -50,6 +50,7 @@ vim.api.nvim_create_autocmd("FileType", {
     "json",
     "jsonc",
     "yaml",
+    "yaml.ansible",
     "toml",
     "lua",
     "java",

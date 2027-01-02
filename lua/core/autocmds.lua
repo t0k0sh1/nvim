@@ -126,6 +126,7 @@ local indentation = {
   json = { expandtab = true, shiftwidth = 2, tabstop = 2 },
   jsonc = { expandtab = true, shiftwidth = 2, tabstop = 2 },
   yaml = { expandtab = true, shiftwidth = 2, tabstop = 2 },
+  ["yaml.ansible"] = { expandtab = true, shiftwidth = 2, tabstop = 2 },
   toml = { expandtab = true, shiftwidth = 2, tabstop = 2 },
   lua = { expandtab = true, shiftwidth = 2, tabstop = 2 },
 }

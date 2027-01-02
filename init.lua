@@ -82,10 +82,13 @@ require("plugins.conform")
 require("plugins.lint")
 require("plugins.html-css")
 
--- add filetypes for .gotmpl and Quarkdown files
+-- add filetypes for .gotmpl, Quarkdown, and Ansible files
 vim.filetype.add({
   extension = {
     gotmpl = "gotmpl",
     qd = "quarkdown",
+  },
+  pattern = {
+    [".*%.ya?ml"] = require("core.ansible").filetype,
   },
 })

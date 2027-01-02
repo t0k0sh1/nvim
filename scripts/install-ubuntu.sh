@@ -131,6 +131,8 @@ if ! command -v uv >/dev/null 2>&1; then
   curl --fail --location --silent --show-error https://astral.sh/uv/install.sh | sh
 fi
 export PATH="${HOME}/.local/bin:${PATH}"
+uv tool install --upgrade --with-executables-from ansible-core ansible
+uv tool install --upgrade ansible-lint
 uv tool install --upgrade ruff
 uv tool install --upgrade ty
 uv tool install --upgrade neovim-remote
@@ -142,6 +144,7 @@ sudo -E bash "${temp_dir}/nodesource.sh"
 sudo apt-get install --yes nodejs
 npm config set prefix "${HOME}/.local"
 npm install --global \
+  @ansible/ansible-language-server \
   @biomejs/biome \
   bash-language-server \
   eslint \

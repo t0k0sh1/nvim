@@ -181,6 +181,20 @@ then open a Common Lisp file. `:checkhealth nvim_config` checks the language
 server executable and parser. CL-LSP is enabled for Git projects and standalone
 files; `:checkhealth vim.lsp` shows whether it attached.
 
+### Ansible
+
+Ansible files use `ansible-language-server`, which also reports `ansible-lint`
+findings, and are formatted like other YAML files. A YAML file counts as Ansible
+when it is in one of these places:
+
+- a `playbooks`, `group_vars`, or `host_vars` directory
+- the `tasks`, `handlers`, `defaults`, `vars`, or `meta` directory of a role
+  under `roles`
+- a project with `ansible.cfg` or `.ansible-lint`, if the file contains `hosts:`
+  or `import_playbook:` in its first 100 lines
+
+Use `:set filetype=yaml.ansible` for other files.
+
 ### LaTeX
 
 LaTeX editing uses vimtex for compiling, viewing and syntax, and `texlab` for

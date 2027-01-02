@@ -13,6 +13,7 @@ local groups = {
   {
     name = "Language servers",
     tools = {
+      { "ansible-language-server", "Ansible" },
       { "bash-language-server", "Shell" },
       { "biome", "Biome projects" },
       { "clangd", "C/C++" },
@@ -42,6 +43,7 @@ local groups = {
   {
     name = "Language runtimes and build tools",
     tools = {
+      { "ansible", "Ansible module completion and documentation" },
       { "bun", "Bun projects" },
       { "cargo", "Rust toolchain" },
       { "clang++", "C++ compiler" },
@@ -62,6 +64,7 @@ local groups = {
   {
     name = "Formatters and linters",
     tools = {
+      { "ansible-lint", "Ansible linting" },
       { "clang-format", "C/C++ formatting" },
       { "palantir-java-format", "Java formatting" },
       { "ktlint", "Kotlin formatting" },

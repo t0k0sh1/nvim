@@ -135,6 +135,7 @@ conform.setup({
     json = { "biome-check", "prettierd", "prettier", stop_after_first = true },
     jsonc = { "biome-check", "prettierd", "prettier", stop_after_first = true },
     yaml = { "prettierd", "prettier", stop_after_first = true },
+    ["yaml.ansible"] = { "prettierd", "prettier", stop_after_first = true },
     toml = { "tombi" },
     bash = { "shfmt" },
     sh = { "shfmt" },

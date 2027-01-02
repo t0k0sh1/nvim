@@ -79,6 +79,15 @@ if vim.lsp.config then
   })
   vim.lsp.config("tombi", {})
 
+  -- Ansible. ansible-language-server runs ansible-lint for diagnostics.
+  vim.lsp.config("ansiblels", {
+    settings = {
+      ansible = {
+        python = { interpreterPath = "python3" },
+      },
+    },
+  })
+
   -- Shell Script
   vim.lsp.config("bashls", {})
 
@@ -215,6 +224,7 @@ if vim.lsp.config then
     "jsonls",
     "yamlls",
     "tombi",
+    "ansiblels",
     "bashls",
     "marksman",
     "quarkdown",
